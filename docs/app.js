@@ -752,7 +752,7 @@ function parseLinkedInText() {
   if (emailMatch) s.email = emailMatch[0];
   const ghMatch = raw.match(/https?:\/\/github\.com\/[A-Za-z0-9_.-]+/i);
   if (ghMatch) s.github = ghMatch[0];
-  const liMatch = raw.match(/https?:\/\/(?:www\.)?linkedin\.com\/in\/[A-Za-z0-9_.-]+/i);
+  const liMatch = raw.match(/https?:\/\/(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9_.-]+(?:\/[a-z]{2})?/i);
   if (liMatch) s.linkedin = liMatch[0];
 
   if (sec.header[0]) s.name = sec.header[0];

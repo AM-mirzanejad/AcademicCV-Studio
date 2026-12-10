@@ -39,6 +39,10 @@ class TestAcademicCvStudio(unittest.TestCase):
         self.assertIn("btnImportBib", html)
         self.assertIn("btnCoverLetter", html)
         self.assertIn("btnExportDoc", html)
+        self.assertIn("btnUndo", html)
+        self.assertIn("btnParseLinkedIn", html)
+        self.assertIn("btnMatchJd", html)
+        self.assertIn("listVolunteering", html)
 
 
 if __name__ == "__main__":

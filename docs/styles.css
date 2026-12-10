@@ -35,8 +35,23 @@ select { width: auto; }
 }
 .btn.sm { padding: 4px 9px; font-size: 0.73rem; }
 .btn.primary { background: var(--accent); color: #04101e; border-color: #38bdf8; }
-.workspace { display: grid; grid-template-columns: 460px 1fr; gap: 20px; padding: 18px; align-items: start; }
+
+.workspace { display: grid; grid-template-columns: 455px 1fr; gap: 20px; padding: 18px; align-items: start; }
 .editor { display: flex; flex-direction: column; gap: 12px; }
+
+/* Tab Bar */
+.tab-bar {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+  background: #061021; padding: 5px; border-radius: 12px; border: 1px solid var(--border);
+}
+.tab-btn {
+  background: transparent; border: none; color: var(--muted);
+  padding: 7px 4px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+}
+.tab-btn.active { background: #0ea5e9; color: #04101e; }
+.tab-pane { display: none; flex-direction: column; gap: 12px; }
+.tab-pane.active { display: flex; }
+
 .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 8px; }
 .panel.highlight { border-color: #38bdf8; }
 .panel h3 { font-size: 0.84rem; color: #38bdf8; }
@@ -52,6 +67,10 @@ select { width: auto; }
 .meter-track { height: 7px; border-radius: 999px; background: #1e293b; overflow: hidden; }
 .meter-fill { height: 100%; border-radius: 999px; background: #22c55e; transition: width 0.3s; }
 .tips-list { margin-left: 16px; font-size: 0.75rem; color: var(--muted); }
+.jd-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.jd-chip { padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+.jd-chip.hit { background: rgba(34,197,94,0.16); color: #4ade80; }
+.jd-chip.miss { background: rgba(245,158,11,0.16); color: #fbbf24; }
 
 .order-list { display: flex; flex-direction: column; gap: 5px; }
 .order-row { display: flex; align-items: center; justify-content: space-between; background: #071327; border: 1px solid #1e3a8a; border-radius: 8px; padding: 5px 9px; font-size: 0.78rem; }
@@ -62,8 +81,12 @@ select { width: auto; }
 .mini-btn { background: #0f294a; border: 1px solid #1e3a8a; color: #cbd5e1; padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; cursor: pointer; }
 .mini-btn.del { color: #f87171; }
 
-/* A4 Live Preview + Page 1 Boundary Guide */
-.preview-wrap { display: flex; justify-content: center; overflow-x: auto; }
+/* A4 Preview & Inline Editing */
+.preview-wrap { display: flex; flex-direction: column; align-items: center; overflow-x: auto; gap: 10px; }
+.preview-banner {
+  background: rgba(14, 165, 233, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #bae6fd; font-size: 0.78rem; padding: 6px 14px; border-radius: 999px;
+}
 .zoom-stage { transform-origin: top center; }
 .cv-sheet {
   position: relative;
@@ -72,6 +95,9 @@ select { width: auto; }
   background-image: linear-gradient(to bottom, transparent 296.5mm, rgba(14, 165, 233, 0.35) 296.5mm, rgba(14, 165, 233, 0.35) 297mm, transparent 297mm);
   background-size: 100% 297mm;
 }
+[contenteditable="true"]:hover { outline: 1px dashed rgba(14, 165, 233, 0.5); border-radius: 3px; }
+[contenteditable="true"]:focus { outline: 2px solid #0ea5e9; background: rgba(14, 165, 233, 0.06); border-radius: 3px; }
+
 .cv-sheet.density-compact { padding: 10mm 12mm; font-size: 0.88em; line-height: 1.38; }
 .cv-sheet.density-spacious { padding: 18mm 20mm; font-size: 1.04em; line-height: 1.65; }
 .cv-sheet.font-serif { font-family: Georgia, "Times New Roman", "Vazirmatn", serif; }
@@ -119,7 +145,6 @@ select { width: auto; }
 .cv-sidebar p { font-size: 0.76rem; color: #e2e8f0; word-break: break-word; }
 .cv-main { padding: 14mm 12mm; }
 
-/* Cover Letter Modal */
 .modal { position: fixed; inset: 0; background: rgba(4, 10, 22, 0.82); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
 .modal[hidden] { display: none; }
 .modal-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; width: 100%; max-width: 680px; }

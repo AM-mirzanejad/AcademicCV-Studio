@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071121"/>
+      <stop offset="100%" stop-color="#0d1d38"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="620" rx="18" fill="url(#bgGrad)"/>
+
+  <!-- Topbar -->
+  <rect x="0" y="0" width="1120" height="64" rx="18" fill="#081428"/>
+  <rect x="0" y="48" width="1120" height="16" fill="#081428"/>
+  <line x1="0" y1="64" x2="1120" y2="64" stroke="#1e3a8a" stroke-width="1.5"/>
+
+  <text x="28" y="34" fill="#f8fafc" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="800">🎓 AcademicCV Studio</text>
+  <rect x="234" y="18" width="42" height="22" rx="6" fill="#0ea5e9"/>
+  <text x="242" y="33" fill="#04101e" font-family="Inter,sans-serif" font-size="11" font-weight="800">v1.0</text>
+  <text x="28" y="51" fill="#94a3b8" font-family="Inter,sans-serif" font-size="11">20 Templates • Bilingual EN LTR / FA RTL • Inline A4 Edit • Zero-Server</text>
+
+  <!-- Toolbar Pills -->
+  <g font-family="Inter,sans-serif" font-size="11" font-weight="700">
+    <rect x="520" y="18" width="116" height="28" rx="7" fill="#061021" stroke="#1e3a8a"/>
+    <text x="532" y="36" fill="#e2e8f0">PhD / Academic ▾</text>
+    <rect x="644" y="18" width="104" height="28" rx="7" fill="#061021" stroke="#1e3a8a"/>
+    <text x="656" y="36" fill="#38bdf8">EN ↔ فارسی ▾</text>
+    <rect x="756" y="18" width="30" height="28" rx="7" fill="#0f294a" stroke="#1e3a8a"/>
+    <text x="765" y="36" fill="#f8fafc">↩</text>
+    <rect x="792" y="18" width="30" height="28" rx="7" fill="#0f294a" stroke="#1e3a8a"/>
+    <text x="801" y="36" fill="#f8fafc">↪</text>
+    <rect x="830" y="18" width="84" height="28" rx="7" fill="#0f294a" stroke="#1e3a8a"/>
+    <text x="842" y="36" fill="#f8fafc">LaTeX .tex</text>
+    <rect x="922" y="18" width="76" height="28" rx="7" fill="#0f294a" stroke="#1e3a8a"/>
+    <text x="932" y="36" fill="#f8fafc">Word .doc</text>
+    <rect x="1006" y="18" width="90" height="28" rx="7" fill="url(#accentGrad)"/>
+    <text x="1018" y="36" fill="#04101e">Export PDF</text>
+  </g>
+
+  <!-- Left Editor Sidebar -->
+  <rect x="24" y="84" width="430" height="512" rx="14" fill="#0d1d38" stroke="#1e3a8a" stroke-width="1.5"/>
+
+  <!-- 5 Tabs -->
+  <rect x="38" y="98" width="402" height="36" rx="10" fill="#061021" stroke="#1e3a8a"/>
+  <g font-family="Inter,sans-serif" font-size="11" font-weight="700">
+    <rect x="43" y="103" width="74" height="26" rx="7" fill="#0ea5e9"/>
+    <text x="53" y="120" fill="#04101e">👤 Basics</text>
+    <text x="128" y="120" fill="#94a3b8">💼 Career</text>
+    <text x="198" y="120" fill="#94a3b8">🎓 Acad</text>
+    <text x="260" y="120" fill="#94a3b8">🎨 20 Tpl</text>
+    <text x="336" y="120" fill="#94a3b8">⚡ Import</text>
+  </g>
+
+  <!-- Editor Cards -->
+  <rect x="38" y="148" width="402" height="190" rx="12" fill="#071327" stroke="#1e3a8a"/>
+  <text x="52" y="172" fill="#38bdf8" font-family="Inter,sans-serif" font-size="13" font-weight="700">👤 Personal, Contact &amp; Photo</text>
+  <rect x="52" y="184" width="374" height="28" rx="6" fill="#061021" stroke="#1e3a8a"/>
+  <text x="62" y="202" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="11">Amirhosein Mirzanejad</text>
+  <rect x="52" y="220" width="374" height="28" rx="6" fill="#061021" stroke="#1e3a8a"/>
+  <text x="62" y="238" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="11">AI Engineer &amp; Researcher • Machine Learning &amp; NLP</text>
+  <rect x="52" y="256" width="182" height="28" rx="6" fill="#061021" stroke="#1e3a8a"/>
+  <text x="62" y="274" fill="#94a3b8" font-family="Inter,sans-serif" font-size="11">AM.mirzanejad@gmail.com</text>
+  <rect x="244" y="256" width="182" height="28" rx="6" fill="#061021" stroke="#1e3a8a"/>
+  <text x="254" y="274" fill="#94a3b8" font-family="Inter,sans-serif" font-size="11">github.com/AM-mirzanejad</text>
+  <rect x="52" y="292" width="374" height="34" rx="6" fill="#061021" stroke="#1e3a8a"/>
+  <text x="62" y="313" fill="#94a3b8" font-family="Inter,sans-serif" font-size="11">Research Interests: Machine Learning, NLP, Clinical AI</text>
+
+  <!-- ATS + Importers Preview Card -->
+  <rect x="38" y="352" width="402" height="228" rx="12" fill="#071327" stroke="#38bdf8"/>
+  <text x="52" y="376" fill="#38bdf8" font-family="Inter,sans-serif" font-size="13" font-weight="700">⚡ Smart Importers &amp; ATS Readiness</text>
+  <rect x="348" y="360" width="76" height="22" rx="11" fill="#14532d"/>
+  <text x="364" y="375" fill="#4ade80" font-family="Inter,sans-serif" font-size="11" font-weight="800">98 / 100</text>
+  <rect x="52" y="392" width="374" height="8" rx="4" fill="#1e293b"/>
+  <rect x="52" y="392" width="356" height="8" rx="4" fill="#22c55e"/>
+
+  <g font-family="Inter,sans-serif" font-size="11">
+    <rect x="52" y="414" width="180" height="32" rx="8" fill="#0f294a" stroke="#1e3a8a"/>
+    <text x="68" y="434" fill="#f8fafc" font-weight="700">🐙 GitHub Auto-Import</text>
+    <rect x="246" y="414" width="180" height="32" rx="8" fill="#0f294a" stroke="#1e3a8a"/>
+    <text x="264" y="434" fill="#f8fafc" font-weight="700">🆔 ORCID Works Fetch</text>
+    <rect x="52" y="456" width="180" height="32" rx="8" fill="#0f294a" stroke="#1e3a8a"/>
+    <text x="72" y="476" fill="#f8fafc" font-weight="700">📄 Crossref DOI</text>
+    <rect x="246" y="456" width="180" height="32" rx="8" fill="#0f294a" stroke="#1e3a8a"/>
+    <text x="268" y="476" fill="#f8fafc" font-weight="700">📚 BibTeX (.bib)</text>
+    <rect x="52" y="502" width="374" height="62" rx="8" fill="#061021" stroke="#1e3a8a"/>
+    <text x="64" y="524" fill="#38bdf8" font-weight="700">🎯 Job Description Keyword Matcher</text>
+    <text x="64" y="544" fill="#4ade80">✓ Python   ✓ PyTorch   ✓ TypeScript   ✓ LaTeX   + Docker</text>
+  </g>
+
+  <!-- Right Live A4 Preview -->
+  <rect x="484" y="84" width="606" height="34" rx="10" fill="#0c2544" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="500" y="105" fill="#bae6fd" font-family="Inter,sans-serif" font-size="11">✏️ Click any text on the A4 sheet to edit inline (contenteditable)</text>
+  <rect x="1014" y="90" width="64" height="22" rx="6" fill="#061021" stroke="#1e3a8a"/>
+  <text x="1028" y="105" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="11">100% ▾</text>
+
+  <!-- A4 Sheet -->
+  <g filter="url(#shadow)">
+    <rect x="518" y="130" width="538" height="466" rx="6" fill="#ffffff"/>
+    <!-- Left Accent Sidebar inside A4 -->
+    <rect x="518" y="130" width="166" height="466" rx="6" fill="#0f294a"/>
+    <rect x="676" y="130" width="8" height="466" fill="#0f294a"/>
+
+    <text x="536" y="170" fill="#ffffff" font-family="Inter,sans-serif" font-size="15" font-weight="800">Amirhosein</text>
+    <text x="536" y="190" fill="#ffffff" font-family="Inter,sans-serif" font-size="15" font-weight="800">Mirzanejad</text>
+    <text x="536" y="212" fill="#93c5fd" font-family="Inter,sans-serif" font-size="10" font-weight="600">AI Engineer &amp; Researcher</text>
+
+    <text x="536" y="246" fill="#7dd3fc" font-family="Inter,sans-serif" font-size="9" font-weight="800">CONTACT</text>
+    <line x1="536" y1="252" x2="666" y2="252" stroke="#ffffff" stroke-opacity="0.25"/>
+    <text x="536" y="268" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="9">AM.mirzanejad@gmail.com</text>
+    <text x="536" y="284" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="9">Tehran, Iran</text>
+    <text x="536" y="300" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="9">github.com/AM-mirzanejad</text>
+
+    <text x="536" y="336" fill="#7dd3fc" font-family="Inter,sans-serif" font-size="9" font-weight="800">TECHNICAL SKILLS</text>
+    <line x1="536" y1="342" x2="666" y2="342" stroke="#ffffff" stroke-opacity="0.25"/>
+    <g font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#f8fafc">
+      <rect x="536" y="352" width="52" height="18" rx="4" fill="#ffffff" fill-opacity="0.15"/><text x="545" y="364">Python</text>
+      <rect x="594" y="352" width="56" height="18" rx="4" fill="#ffffff" fill-opacity="0.15"/><text x="603" y="364">PyTorch</text>
+      <rect x="536" y="376" width="68" height="18" rx="4" fill="#ffffff" fill-opacity="0.15"/><text x="544" y="388">TypeScript</text>
+      <rect x="610" y="376" width="50" height="18" rx="4" fill="#ffffff" fill-opacity="0.15"/><text x="620" y="388">LaTeX</text>
+      <rect x="536" y="400" width="76" height="18" rx="4" fill="#ffffff" fill-opacity="0.15"/><text x="544" y="412">Scikit-Learn</text>
+    </g>
+
+    <!-- Main A4 Column -->
+    <text x="706" y="164" fill="#0f294a" font-family="Inter,sans-serif" font-size="11" font-weight="800">SUMMARY</text>
+    <line x1="706" y1="170" x2="1034" y2="170" stroke="#cbd5e1"/>
+    <text x="706" y="186" fill="#334155" font-family="Inter,sans-serif" font-size="9.5">AI &amp; Software Engineer focused on Machine Learning, NLP,</text>
+    <text x="706" y="200" fill="#334155" font-family="Inter,sans-serif" font-size="9.5">and automated scientific &amp; developer tooling.</text>
+
+    <text x="706" y="232" fill="#0f294a" font-family="Inter,sans-serif" font-size="11" font-weight="800">EDUCATION</text>
+    <line x1="706" y1="238" x2="1034" y2="238" stroke="#cbd5e1"/>
+    <text x="706" y="256" fill="#0f172a" font-family="Inter,sans-serif" font-size="10" font-weight="700">Software &amp; AI Engineering</text>
+    <text x="960" y="256" fill="#475569" font-family="Inter,sans-serif" font-size="9">2022 – Present</text>
+    <text x="706" y="270" fill="#334155" font-family="Inter,sans-serif" font-size="9.5">University of Tehran • Focus: ML, NLP, Automated Systems</text>
+
+    <text x="706" y="304" fill="#0f294a" font-family="Inter,sans-serif" font-size="11" font-weight="800">RESEARCH &amp; EXPERIENCE</text>
+    <line x1="706" y1="310" x2="1034" y2="310" stroke="#cbd5e1"/>
+    <text x="706" y="328" fill="#0f172a" font-family="Inter,sans-serif" font-size="10" font-weight="700">Open-Source Maintainer &amp; AI Engineer</text>
+    <text x="960" y="328" fill="#475569" font-family="Inter,sans-serif" font-size="9">2024 – Present</text>
+    <text x="706" y="342" fill="#334155" font-family="Inter,sans-serif" font-size="9.5">Built zero-server A4 LaTeX studio &amp; Python AST security auditor.</text>
+
+    <text x="706" y="378" fill="#0f294a" font-family="Inter,sans-serif" font-size="11" font-weight="800">SELECTED PROJECTS</text>
+    <line x1="706" y1="384" x2="1034" y2="384" stroke="#cbd5e1"/>
+    <text x="706" y="402" fill="#0f172a" font-family="Inter,sans-serif" font-size="10" font-weight="700">Tehran Thesis • RepoPulse • ClinML Studio</text>
+    <text x="706" y="418" fill="#334155" font-family="Inter,sans-serif" font-size="9.5">Production TypeScript/Python scientific platforms &amp; CI/CD tools.</text>
+
+    <!-- Page 1 Boundary Guide -->
+    <line x1="518" y1="548" x2="1056" y2="548" stroke="#0ea5e9" stroke-opacity="0.45" stroke-dasharray="6 4"/>
+    <text x="898" y="564" fill="#0ea5e9" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">A4 Page-1 Guide</text>
+  </g>
+</svg>

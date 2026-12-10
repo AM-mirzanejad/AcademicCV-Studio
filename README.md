@@ -14,15 +14,15 @@
 ## ✨ Features
 
 - 🌐 **Bilingual Ready (`EN LTR` & `FA RTL`)**: Switch seamlessly between English Academic CVs (for PhD/MSc applications) and Persian RTL resumes (powered by `Vazirmatn`).
-- 🎨 **3 Clean Templates**:
-  - **Academic Classic** (LaTeX-style Serif)
-  - **Modern AI / Engineering** (Royal Navy & Sapphire)
-  - **Minimal ATS-Friendly** (Parser-safe single-column)
-- ⚡ **1-Click GitHub Import**: Enter any GitHub username (e.g. `AM-mirzanejad`) to automatically populate your top repositories, languages, bio, and location.
-- 📄 **3 Instant Exports (Zero Server)**:
-  - **Export PDF** (`@media print` A4 formatting)
-  - **Export `.tex` (LaTeX)** (ready for Overleaf / XeLaTeX with `xepersian` support for Persian)
-  - **Save / Load `.json`** backups
+- 🎨 **8 Pro Templates + Custom Typography & Color Swatches**:
+  - `Academic Classic` • `Harvard / Ivy League CV` • `Modern AI (Left Sidebar)` • `Modern Split (Right Sidebar)` • `Executive Clean` • `Europass Academic` • `Silicon Valley Tech Compact` • `Strict Minimal ATS`
+  - Font family selector (`LaTeX Serif`, `Modern Sans`, `Tech Mono`, `Vazirmatn`), spacing density (`Compact`, `Balanced`, `Spacious`), zoom (`75%–100%`), and A4 page-1 boundary guide.
+- 🗂️ **Full Academic Sections & Reordering**: Education, Research & Experience, Publications, Projects, **Teaching & Mentoring**, **Honors & Certifications**, **Academic References**, Languages, and Skills — with visibility toggles and `▲/▼` reordering.
+- ⚡ **4 Smart Importers**: **GitHub** (repos & stack), **ORCID** (`pub.orcid.org`), **DOI** (`api.crossref.org`), and **BibTeX (`.bib`)** parser.
+- ✉️ **Cover Letter / SOP Companion**: Generates tailored academic Cover Letters / Professor outreach emails with 1-click `.tex` export.
+- 👥 **Multi-Profile Switcher + Auto-Save**: Switch between **PhD / Academic CV**, **AI / Software Industry**, and **Persian CV** with `localStorage` persistence.
+- 📊 **Live ATS & Academic Readiness Score**: Real-time `0–100` meter checking completeness, links, and quantified metrics.
+- 📄 **4 Instant Exports (Zero Server)**: **PDF** (`@media print` A4), **LaTeX `.tex`** (with `xepersian` for RTL), **Word `.doc`**, and **`.json`** backups.
 
 ---
 

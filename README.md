@@ -23,7 +23,7 @@
   - Font family selector (`LaTeX Serif`, `Modern Sans`, `Tech Mono`, `Vazirmatn`), spacing density (`Compact`, `Balanced`, `Spacious`), zoom (`75%–100%`), and A4 page-1 boundary guide.
 - ✍️ **Inline A4 Editing + Undo/Redo**: Click any text directly on the live A4 preview to edit inline (`contenteditable`), with 40-step Undo/Redo history.
 - 🗂️ **Full Academic & Career Sections**: Education, Research & Experience, Publications, Projects, Teaching & Mentoring, Honors & Certifications, Volunteering & Leadership, References, Languages, and Skills — with visibility toggles and reordering.
-- ⚡ **5 Smart Importers + JD Keyword Matcher**: **GitHub**, **LinkedIn text parser**, **ORCID** (`pub.orcid.org`), **DOI** (`api.crossref.org`), **BibTeX (`.bib`)**, and a real-time **Job Description Keyword Matcher**.
+- ⚡ **4 Smart Importers + JD Keyword Matcher**: **GitHub**, **ORCID** (`pub.orcid.org`), **DOI** (`api.crossref.org`), **BibTeX (`.bib`)**, and a real-time **Job Description Keyword Matcher**.
 - ✉️ **Cover Letter / SOP Companion**: Generates tailored academic Cover Letters / Professor outreach emails with 1-click `.tex` export.
 - 👥 **Multi-Profile Switcher + Auto-Save**: Switch between **PhD / Academic CV**, **AI / Software Industry**, and **Persian CV** with `localStorage` persistence.
 - 📊 **Live ATS & Academic Readiness Score**: Real-time `0–100` meter checking completeness, links, and quantified metrics.

@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=5" />
+    <link rel="stylesheet" href="./styles.css?v=6" />
   </head>
   <body>
     <header class="topbar no-print">
@@ -160,17 +160,11 @@
           </section>
 
           <section class="panel highlight">
-            <h3 id="hImporters">⚡ GitHub, LinkedIn, ORCID &amp; DOI Importers</h3>
+            <h3 id="hImporters">⚡ GitHub, ORCID, DOI &amp; BibTeX Importers</h3>
             <div class="row">
               <input id="ghUser" type="text" value="AM-mirzanejad" placeholder="GitHub username" />
               <button class="btn primary" id="btnImportGh" type="button">GitHub</button>
             </div>
-            <div class="row">
-              <input id="liHandle" type="text" placeholder="LinkedIn handle/URL" />
-              <button class="btn" id="btnLinkLinkedIn" type="button">Link</button>
-            </div>
-            <textarea id="liPaste" rows="3" placeholder="Paste LinkedIn text to auto-extract..."></textarea>
-            <button class="btn" id="btnParseLinkedIn" type="button">Auto-Parse LinkedIn Text</button>
             <div class="row">
               <input id="orcidInput" type="text" placeholder="ORCID iD" />
               <button class="btn" id="btnImportOrcid" type="button">ORCID</button>
@@ -226,6 +220,6 @@
       </div>
     </div>
 
-    <script src="./app.js?v=5"></script>
+    <script src="./app.js?v=6"></script>
   </body>
 </html>

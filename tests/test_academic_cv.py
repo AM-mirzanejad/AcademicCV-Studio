@@ -20,7 +20,6 @@ class TestAcademicCvStudio(unittest.TestCase):
         self.assertIn("applyUiLanguage", js)
         self.assertIn("buildLatexSource", js)
         self.assertIn("importFromGithub", js)
-        self.assertIn("parseLinkedInText", js)
         self.assertIn("matchJobDescription", js)
 
         tpl_ids = re.findall(r"\{\s*id:\s*'([^']+)',\s*cat:", js)
@@ -40,7 +39,7 @@ class TestAcademicCvStudio(unittest.TestCase):
             "btnImportOrcid",
             "btnImportDoi",
             "btnImportBib",
-            "btnParseLinkedIn",
+            "btnImportGh",
             "btnMatchJd",
             "btnCoverLetter",
             "btnExportDoc",

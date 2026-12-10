@@ -74,24 +74,53 @@ python3 -m unittest discover -s tests -v
 
 ## 🇮🇷 مستندات فارسی
 
-**AcademicCV Studio** یک استودیوی کاملاً رایگان، بدون نیاز به سرور و **۱۰۰٪ دوزبانه (انگلیسی LTR و فارسی RTL)** برای ساخت رزومه‌های حرفه‌ای و آکادمیک با پیش‌نمایش زندهٔ A4 و خروجی استاندارد PDF و LaTeX است.
+**AcademicCV Studio** یک استودیوی کاملاً رایگان، بدون نیاز به سرور و **۱۰۰٪ دوزبانه (انگلیسی LTR و فارسی RTL)** برای ساخت رزومه‌های حرفه‌ای و آکادمیک با پیش‌نمایش زندهٔ A4 و خروجی استاندارد PDF، LaTeX و Word است.
+
+🔗 **نسخهٔ زنده:** [ورود به استودیوی آنلاین AcademicCV Studio](https://am-mirzanejad.github.io/AcademicCV-Studio/)
 
 ### ✨ ویژگی‌های کلیدی
 
 - 🌐 **رابط کاربری تمام‌فارسی و انگلیسی (`FA RTL` ↔ `EN LTR`):** با تغییر زبان، کل محیط برنامه (تب‌ها، دکمه‌ها، تیترها، متن‌های راهنما/Placeholderها، منوهای کشویی و مودال انگیزه‌نامه) همراه با برگهٔ رزومه به فارسی (با فونت `Vazirmatn`) و جهت راست‌به‌چپ تغییر می‌کند.
-- 🎨 **۲۰ قالب کاملاً متفاوت در ۵ دسته‌بندی:**
-  - **آکادمیک (۴ قالب):** `Academic Classic`، `Harvard / Ivy League`، `Oxford Fellowship`، `IEEE Researcher`
-  - **فنی و هوش مصنوعی (۴ قالب):** `Modern AI (Left)`، `Modern Split (Right)`، `Dev Terminal`، `Silicon Valley Compact`
-  - **مدیریتی و مالی (۴ قالب):** `Executive Clean`، `Wall Street Finance`، `McKinsey Consulting`، `Swiss Grid`
-  - **خلاقانه (۴ قالب):** `Gradient Hero`، `Career Timeline`، `Editorial Magazine`، `Nordic Minimal`
-  - **بین‌المللی و ATS (۴ قالب):** `Europass Academic`، `Strict Minimal ATS`، `Global Grad / Visa`، `Mono Compact 1-Page`
-- ✍️ **ویرایش مستقیم روی برگه A4 + بازگشت/تکرار (Undo/Redo):** روی هر بخش از پیش‌نمایش رزومه کلیک کنید تا مستقیماً ویرایش شود؛ همراه با ۴۰ مرحله Undo/Redo و ذخیرهٔ خودکار در مرورگر.
-- 🗂️ **پوشش کامل فیلدهای اپلای و صنعت:** ملیت/اقامت، علایق پژوهشی، نمرات آزمون‌ها (`IELTS` / `GRE`)، تحصیلات، سوابق کاری و پژوهشی، مقالات، پروژه‌ها، تدریس، افتخارات، فعالیت‌های داوطلبانه، معرف‌ها، زبان‌ها و مهارت‌ها با قابلیت جابه‌جایی و مخفی‌سازی هر بخش.
-- ⚡ **ورود خودکار اطلاعات و تطبیق شغلی:** دریافت خودکار از **GitHub**، **ORCID**، **DOI** و **BibTeX (`.bib`)** + تحلیل امتیاز آمادگی **ATS** و تطبیق کلیدواژه‌ها با شرح شغل (**JD Matcher**).
-- ✉️ **سازنده انگیزه‌نامه (Cover Letter / SOP):** تولید سریع انگیزه‌نامه با امکان کپی و دانلود فایل `.tex`.
-- 📄 **۴ نوع خروجی بدون سرور:** **PDF** (چاپ استاندارد A4)، **LaTeX (`.tex`)**، **Word (`.doc`)** و **JSON**.
+- 🎨 **۲۰ قالب کاملاً متفاوت در ۵ دسته‌بندی:** گالری قابل فیلتر (`#catPills` + `#tplGrid`) همراه با پالت رنگ دلخواه، انتخاب فونت (`خودکار`، `LaTeX Serif`، `Modern Sans`، `Tech Mono`)، تراکم فاصله‌گذاری (`متعادل`، `فشرده تک‌صفحه‌ای`، `باز و خوانا`) و زوم پیش‌نمایش (`75%`، `90%`، `100%`).
+- ✍️ **ویرایش مستقیم روی برگه A4 + ۴۰ مرحله Undo/Redo:** روی هر متن در پیش‌نمایش زنده A4 کلیک کنید تا مستقیماً ویرایش شود (`contenteditable`)؛ همراه با ذخیرهٔ خودکار در `localStorage` و تاریخچه بازگشت/تکرار.
+- 🗂️ **پوشش کامل بخش‌های اپلای و صنعت:** اطلاعات تماس و ملیت، علایق پژوهشی، نمرات آزمون‌ها (`IELTS` / `GRE`)، تحصیلات، سوابق کاری و پژوهشی، مقالات، پروژه‌ها، تدریس و منتورینگ، افتخارات و گواهینامه‌ها، فعالیت‌های داوطلبانه و رهبری، معرف‌ها، زبان‌ها و مهارت‌های فنی — همراه با قابلیت جابه‌جایی ترتیب بخش‌ها و مخفی‌سازی هر بخش.
+- ⚡ **۴ ایمپورتر هوشمند + تطبیق شرح شغل (JD Matcher):**
+  - **GitHub:** دریافت خودکار مشخصات پروفایل و مخازن فعال (`api.github.com`).
+  - **ORCID:** دریافت خودکار مقالات و آثار علمی ثبت‌شده (`pub.orcid.org`).
+  - **Crossref DOI:** استخراج مشخصات دقیق مقاله تنها با وارد کردن DOI (`api.crossref.org`).
+  - **BibTeX (`.bib`):** تجزیه مستقیم ورودی‌های BibTeX و افزودن به بخش مقالات.
+  - **تطبیق با شرح شغل (JD Matcher) و امتیاز ATS:** محاسبه لحظه‌ای امتیاز آمادگی رزومه (`0–100`) و نمایش کلیدواژه‌های موجود و جاافتاده.
+- ✉️ **سازنده انگیزه‌نامه (Cover Letter / SOP):** تولید سریع انگیزه‌نامه و ایمیل اپلای بر اساس اطلاعات رزومه با امکان کپی یک‌کلیکه و خروجی `.tex`.
+- 📄 **۴ نوع خروجی بدون سرور:** خروجی **PDF** (چاپ استاندارد A4)، **LaTeX (`.tex`)**، **Word (`.doc`)** و **JSON** برای پشتیبان‌گیری و بازیابی.
 
-### 🔗 لینک نسخهٔ زنده
-[ورود به استودیوی آنلاین AcademicCV Studio](https://am-mirzanejad.github.io/AcademicCV-Studio/)
+### 🎨 جدول ۲۰ قالب رزومه
+
+| دسته‌بندی | قالب‌ها |
+| --- | --- |
+| **آکادمیک و پژوهشی (۴)** | `Academic Classic` • `Harvard / Ivy League` • `Oxford Fellowship` • `IEEE Researcher` |
+| **فنی و هوش مصنوعی (۴)** | `Modern AI (Left)` • `Modern Split (Right)` • `Dev Terminal` • `Silicon Valley Compact` |
+| **مدیریتی و مالی (۴)** | `Executive Clean` • `Wall Street Finance` • `McKinsey Consulting` • `Swiss Grid` |
+| **خلاقانه و پورتفولیو (۴)** | `Gradient Hero` • `Career Timeline` • `Editorial Magazine` • `Nordic Minimal` |
+| **بین‌المللی و ATS (۴)** | `Europass Academic` • `Strict Minimal ATS` • `Global Grad / Visa` • `Mono Compact 1-Page` |
+
+### 🏗️ معماری سیستم
 
 </div>
+
+```mermaid
+flowchart LR
+  UI["رابط استودیوی ۵ تبه (EN/FA)"] --> State["وضعیت محلی + ۴۰ مرحله Undo/Redo + localStorage"]
+  Importers["GitHub / ORCID / DOI / BibTeX"] --> State
+  State --> Preview["پیش‌نمایش زنده A4 (۲۰ قالب + ویرایش مستقیم)"]
+  State --> Export["چاپ PDF | LaTeX .tex | Word .doc | JSON"]
+```
+
+<div dir="rtl">
+
+### 🧪 اجرای تست‌های پروژه
+
+</div>
+
+```bash
+python3 -m unittest discover -s tests -v
+```

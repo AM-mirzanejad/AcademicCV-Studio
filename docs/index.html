@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AcademicCV Studio — Pro Bilingual Academic CV &amp; LaTeX Resume Builder</title>
+    <title>AcademicCV Studio — Pro Bilingual Academic CV, Cover Letter &amp; LaTeX Builder</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -15,78 +15,100 @@
         <span class="logo-dot">🎓</span>
         <div>
           <h1>AcademicCV Studio <span class="badge-pro">PRO</span></h1>
-          <p>Bilingual (EN / FA) Academic CV • GitHub &amp; DOI Import • PDF / LaTeX / Word</p>
+          <p>8 Templates • EN/FA • GitHub / ORCID / DOI / BibTeX • Cover Letter • PDF / LaTeX / Word</p>
         </div>
       </div>
 
       <div class="toolbar">
+        <select id="profileSelect" aria-label="Profile">
+          <option value="phd">Profile: PhD / Academic CV</option>
+          <option value="industry">Profile: AI / Software Industry</option>
+          <option value="persian">Profile: رزومه فارسی</option>
+        </select>
         <select id="langSelect" aria-label="Language">
           <option value="en">English (LTR)</option>
           <option value="fa">فارسی (RTL)</option>
         </select>
         <select id="templateSelect" aria-label="Template">
-          <option value="academic">Academic Classic (LaTeX Serif)</option>
-          <option value="sidebar">Modern AI (Two-Column Sidebar)</option>
-          <option value="executive">Executive Clean</option>
-          <option value="ats">Minimal ATS-Friendly</option>
+          <option value="academic">1. Academic Classic (LaTeX Serif)</option>
+          <option value="harvard">2. Harvard / Ivy League CV</option>
+          <option value="sidebar">3. Modern AI (Left Sidebar)</option>
+          <option value="sidebar-right">4. Modern Split (Right Sidebar)</option>
+          <option value="executive">5. Executive Clean</option>
+          <option value="europass">6. Europass / European Academic</option>
+          <option value="minimal-tech">7. Silicon Valley Tech Compact</option>
+          <option value="ats">8. Strict Minimal ATS</option>
+        </select>
+        <select id="fontSelect" aria-label="Font Family">
+          <option value="auto">Font: Auto</option>
+          <option value="serif">Font: LaTeX Serif</option>
+          <option value="sans">Font: Modern Sans</option>
+          <option value="mono">Font: Tech Mono</option>
         </select>
         <select id="densitySelect" aria-label="Page Density">
-          <option value="balanced">Balanced Spacing</option>
-          <option value="compact">Compact (1-Page Fit)</option>
+          <option value="balanced">Balanced</option>
+          <option value="compact">Compact (1-Page)</option>
           <option value="spacious">Spacious</option>
         </select>
-        <input id="accentPicker" type="color" value="#0f294a" title="Accent Color" aria-label="Accent Color" class="color-pick" />
-        <button class="btn" id="btnSample" type="button">Reset Sample</button>
+        <select id="zoomSelect" aria-label="Zoom">
+          <option value="1">100%</option>
+          <option value="0.9">90%</option>
+          <option value="0.75">75%</option>
+        </select>
+        <div class="swatches" id="swatches">
+          <button class="swatch" data-color="#0f294a" style="background:#0f294a" title="Royal Navy" type="button"></button>
+          <button class="swatch" data-color="#0369a1" style="background:#0369a1" title="Sapphire" type="button"></button>
+          <button class="swatch" data-color="#047857" style="background:#047857" title="Emerald" type="button"></button>
+          <button class="swatch" data-color="#991b1b" style="background:#991b1b" title="Crimson" type="button"></button>
+          <button class="swatch" data-color="#5b21b6" style="background:#5b21b6" title="Plum" type="button"></button>
+        </div>
+        <input id="accentPicker" type="color" value="#0f294a" title="Custom Accent" aria-label="Custom Accent" class="color-pick" />
+        <button class="btn" id="btnCoverLetter" type="button">✉️ Cover Letter</button>
         <button class="btn" id="btnExportTex" type="button">Export .tex</button>
         <button class="btn" id="btnExportDoc" type="button">Export Word</button>
         <button class="btn" id="btnExportJson" type="button">Save JSON</button>
-        <label class="btn" style="cursor:pointer;">
-          Load JSON
-          <input id="importJsonInput" type="file" accept=".json" hidden />
-        </label>
+        <label class="btn" style="cursor:pointer;">Load JSON<input id="importJsonInput" type="file" accept=".json" hidden /></label>
         <button class="btn primary" id="btnPrintPdf" type="button">Export PDF</button>
       </div>
     </header>
 
     <main class="workspace">
       <aside class="editor no-print">
-        <!-- Live ATS & Academic Readiness Score -->
         <section class="panel score-panel">
           <div class="row-between">
             <h3>📊 CV Readiness &amp; ATS Score</h3>
-            <strong id="atsScoreBadge" class="score-pill">92/100</strong>
+            <strong id="atsScoreBadge" class="score-pill">95/100</strong>
           </div>
           <div class="meter-track"><div id="atsMeterFill" class="meter-fill"></div></div>
           <ul id="atsTips" class="tips-list"></ul>
         </section>
 
-        <!-- GitHub & DOI Importers -->
         <section class="panel highlight">
-          <h3>⚡ Smart Importers (GitHub &amp; DOI / BibTeX)</h3>
+          <h3>⚡ Smart Importers (GitHub • ORCID • DOI • BibTeX)</h3>
           <div class="row">
             <input id="ghUser" type="text" value="AM-mirzanejad" placeholder="GitHub username" />
             <button class="btn primary" id="btnImportGh" type="button">GitHub</button>
           </div>
           <div class="row">
-            <input id="doiInput" type="text" placeholder="DOI (e.g. 10.1109/5.771073) to add publication" />
+            <input id="orcidInput" type="text" placeholder="ORCID iD (e.g. 0000-0002-1825-0097)" />
+            <button class="btn" id="btnImportOrcid" type="button">ORCID</button>
+          </div>
+          <div class="row">
+            <input id="doiInput" type="text" placeholder="DOI (e.g. 10.1109/5.771073)" />
             <button class="btn" id="btnImportDoi" type="button">Add DOI</button>
           </div>
           <div class="row">
-            <textarea id="bibInput" rows="2" placeholder="Paste BibTeX entry (@article{...}) to import publication..."></textarea>
+            <textarea id="bibInput" rows="2" placeholder="Paste BibTeX entry (@article{...})..."></textarea>
             <button class="btn" id="btnImportBib" type="button">Parse .bib</button>
           </div>
           <p class="hint" id="importStatus"></p>
         </section>
 
-        <!-- Personal Info + Photo -->
         <section class="panel">
           <h3>👤 Personal, Contact &amp; Photo</h3>
           <div class="row-between">
-            <label class="btn" style="cursor:pointer;">
-              📷 Upload Photo
-              <input id="photoInput" type="file" accept="image/*" hidden />
-            </label>
-            <label class="toggle-lbl"><input id="showPhoto" type="checkbox" /> Show Photo on CV</label>
+            <label class="btn" style="cursor:pointer;">📷 Upload Photo<input id="photoInput" type="file" accept="image/*" hidden /></label>
+            <label class="toggle-lbl"><input id="showPhoto" type="checkbox" /> Show Photo</label>
           </div>
           <input id="fName" type="text" placeholder="Full Name" />
           <input id="fHeadline" type="text" placeholder="Headline / Title" />
@@ -96,7 +118,7 @@
           </div>
           <div class="grid2">
             <input id="fLocation" type="text" placeholder="Location" />
-            <input id="fWebsite" type="text" placeholder="Website / Scholar URL" />
+            <input id="fWebsite" type="text" placeholder="Website / Google Scholar URL" />
           </div>
           <div class="grid2">
             <input id="fGithub" type="text" placeholder="GitHub URL" />
@@ -105,44 +127,52 @@
           <textarea id="fSummary" rows="3" placeholder="Research Interests / Professional Summary..."></textarea>
         </section>
 
-        <!-- Dynamic Structured Card Sections -->
-        <section class="panel" id="secEducation">
-          <div class="row-between"><h3>🎓 Education</h3><button class="btn sm" data-add="education" type="button">+ Add</button></div>
-          <div class="card-list" id="listEducation"></div>
+        <section class="panel">
+          <h3>🧩 Section Order &amp; Visibility</h3>
+          <div id="sectionOrderList" class="order-list"></div>
         </section>
 
-        <section class="panel" id="secExperience">
-          <div class="row-between"><h3>🔬 Research &amp; Experience</h3><button class="btn sm" data-add="experience" type="button">+ Add</button></div>
-          <div class="card-list" id="listExperience"></div>
-        </section>
-
-        <section class="panel" id="secPublications">
-          <div class="row-between"><h3>📄 Publications</h3><button class="btn sm" data-add="publications" type="button">+ Add</button></div>
-          <div class="card-list" id="listPublications"></div>
-        </section>
-
-        <section class="panel" id="secProjects">
-          <div class="row-between"><h3>🚀 Selected Projects</h3><button class="btn sm" data-add="projects" type="button">+ Add</button></div>
-          <div class="card-list" id="listProjects"></div>
-        </section>
-
-        <section class="panel" id="secAwards">
-          <div class="row-between"><h3>🏆 Honors &amp; Certifications</h3><button class="btn sm" data-add="awards" type="button">+ Add</button></div>
-          <div class="card-list" id="listAwards"></div>
-        </section>
+        <section class="panel"><div class="row-between"><h3>🎓 Education</h3><button class="btn sm" data-add="education" type="button">+ Add</button></div><div class="card-list" id="listEducation"></div></section>
+        <section class="panel"><div class="row-between"><h3>🔬 Research &amp; Experience</h3><button class="btn sm" data-add="experience" type="button">+ Add</button></div><div class="card-list" id="listExperience"></div></section>
+        <section class="panel"><div class="row-between"><h3>📄 Publications</h3><button class="btn sm" data-add="publications" type="button">+ Add</button></div><div class="card-list" id="listPublications"></div></section>
+        <section class="panel"><div class="row-between"><h3>🚀 Selected Projects</h3><button class="btn sm" data-add="projects" type="button">+ Add</button></div><div class="card-list" id="listProjects"></div></section>
+        <section class="panel"><div class="row-between"><h3>🏫 Teaching &amp; Mentoring</h3><button class="btn sm" data-add="teaching" type="button">+ Add</button></div><div class="card-list" id="listTeaching"></div></section>
+        <section class="panel"><div class="row-between"><h3>🏆 Honors &amp; Certifications</h3><button class="btn sm" data-add="awards" type="button">+ Add</button></div><div class="card-list" id="listAwards"></div></section>
+        <section class="panel"><div class="row-between"><h3>🤝 Academic References</h3><button class="btn sm" data-add="references" type="button">+ Add</button></div><div class="card-list" id="listReferences"></div></section>
 
         <section class="panel">
           <h3>🗣️ Languages &amp; Skills</h3>
-          <input id="fLanguages" type="text" placeholder="Languages (e.g. Persian (Native), English (Fluent / IELTS 7.5))" />
+          <input id="fLanguages" type="text" placeholder="Languages (e.g. Persian (Native), English (Fluent))" />
           <textarea id="fSkills" rows="2" placeholder="Technical Skills (comma-separated)"></textarea>
         </section>
       </aside>
 
-      <!-- Live A4 Preview -->
       <section class="preview-wrap">
-        <article id="cvSheet" class="cv-sheet template-academic density-balanced"></article>
+        <div id="zoomStage" class="zoom-stage">
+          <article id="cvSheet" class="cv-sheet template-academic density-balanced"></article>
+        </div>
       </section>
     </main>
+
+    <!-- Cover Letter / SOP Companion Modal -->
+    <div id="coverModal" class="modal no-print" hidden>
+      <div class="modal-card">
+        <div class="row-between">
+          <h3>✉️ Academic Cover Letter / SOP Companion</h3>
+          <button class="mini-btn del" id="btnCloseCover" type="button">✕ Close</button>
+        </div>
+        <div class="grid2" style="margin-top:10px;">
+          <input id="clRecipient" type="text" value="Prof. / Admissions Committee" placeholder="Recipient (e.g. Prof. Smith / Hiring Team)" />
+          <input id="clOrg" type="text" value="Department of Computer Science" placeholder="University / Company" />
+        </div>
+        <input id="clRole" type="text" value="Ph.D. Research Position in Machine Learning" placeholder="Target Position / Program" style="margin-top:8px;" />
+        <textarea id="clPreview" rows="12" style="margin-top:10px;"></textarea>
+        <div class="row" style="margin-top:10px;justify-content:flex-end;">
+          <button class="btn" id="btnCopyCover" type="button">Copy Text</button>
+          <button class="btn primary" id="btnExportCoverTex" type="button">Download Cover Letter .tex</button>
+        </div>
+      </div>
+    </div>
 
     <script src="./app.js"></script>
   </body>

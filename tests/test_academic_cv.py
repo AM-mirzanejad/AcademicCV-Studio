@@ -22,13 +22,22 @@ class TestAcademicCvStudio(unittest.TestCase):
 
     def test_html_includes_bilingual_and_templates(self) -> None:
         html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("Academic Classic", html)
-        self.assertIn("Modern AI (Two-Column Sidebar)", html)
-        self.assertIn("Executive Clean", html)
-        self.assertIn("Minimal ATS-Friendly", html)
+        for tpl in (
+            "Academic Classic",
+            "Harvard / Ivy League CV",
+            "Modern AI (Left Sidebar)",
+            "Modern Split (Right Sidebar)",
+            "Executive Clean",
+            "Europass / European Academic",
+            "Silicon Valley Tech Compact",
+            "Strict Minimal ATS",
+        ):
+            self.assertIn(tpl, html)
         self.assertIn("فارسی (RTL)", html)
+        self.assertIn("btnImportOrcid", html)
         self.assertIn("btnImportDoi", html)
         self.assertIn("btnImportBib", html)
+        self.assertIn("btnCoverLetter", html)
         self.assertIn("btnExportDoc", html)
 
 

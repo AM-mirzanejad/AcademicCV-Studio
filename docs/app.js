@@ -580,13 +580,15 @@ function applyPreviewScale() {
   if (!stage || !sheet || !wrap) return;
   const s = state();
   if (window.innerWidth <= 960) {
-    const avail = Math.max(280, wrap.clientWidth - 8);
+    const avail = Math.max(260, wrap.clientWidth - 8);
     const sheetW = sheet.offsetWidth || 794;
     const fit = Math.min(1, avail / sheetW);
+    stage.style.transformOrigin = document.body.dir === 'rtl' ? 'top right' : 'top left';
     stage.style.transform = `scale(${fit.toFixed(4)})`;
     stage.style.height = `${Math.ceil((sheet.offsetHeight || 1123) * fit)}px`;
   } else {
     const z = Number(s.zoom || 1);
+    stage.style.transformOrigin = 'top center';
     stage.style.transform = `scale(${z})`;
     stage.style.height = z < 1 ? `${Math.ceil((sheet.offsetHeight || 1123) * z)}px` : 'auto';
   }

@@ -79,6 +79,8 @@ const UI_I18N = {
     btnCopyCover: 'Copy Text',
     btnExportCoverTex: 'Export .tex',
     btnCloseCover: 'Close',
+    mobEditBtn: '✏️ Editor',
+    mobPreviewBtn: '📄 Live A4 Preview',
     addItem: '+ Add Item',
     up: 'Up',
     down: 'Down',
@@ -130,6 +132,8 @@ const UI_I18N = {
     btnCopyCover: 'کپی متن',
     btnExportCoverTex: 'دانلود .tex',
     btnCloseCover: 'بستن',
+    mobEditBtn: '✏️ ویرایشگر',
+    mobPreviewBtn: '📄 پیش‌نمایش رزومه',
     addItem: '+ افزودن مورد',
     up: 'بالا',
     down: 'پایین',
@@ -324,7 +328,20 @@ function redo() {
 }
 
 function saveStore() {
-  try {
+  if (el('mobEditBtn') && el('mobPreviewBtn')) {
+  const setMobView = (mode) => {
+    document.body.dataset.mobileView = mode;
+    el('mobEditBtn').classList.toggle('active', mode === 'edit');
+    el('mobPreviewBtn').classList.toggle('active', mode === 'preview');
+    if (mode === 'preview') requestAnimationFrame(applyPreviewScale);
+  };
+  document.body.dataset.mobileView = 'edit';
+  el('mobEditBtn').addEventListener('click', () => setMobView('edit'));
+  el('mobPreviewBtn').addEventListener('click', () => setMobView('preview'));
+}
+window.addEventListener('resize', applyPreviewScale);
+
+try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ activeProfile, store }));
   } catch {}
 }
@@ -556,6 +573,25 @@ function renderSectionBlock(sec, labels) {
   return box;
 }
 
+function applyPreviewScale() {
+  const stage = el('zoomStage');
+  const sheet = el('cvSheet');
+  const wrap = document.querySelector('.preview-wrap');
+  if (!stage || !sheet || !wrap) return;
+  const s = state();
+  if (window.innerWidth <= 960) {
+    const avail = Math.max(280, wrap.clientWidth - 8);
+    const sheetW = sheet.offsetWidth || 794;
+    const fit = Math.min(1, avail / sheetW);
+    stage.style.transform = `scale(${fit.toFixed(4)})`;
+    stage.style.height = `${Math.ceil((sheet.offsetHeight || 1123) * fit)}px`;
+  } else {
+    const z = Number(s.zoom || 1);
+    stage.style.transform = `scale(${z})`;
+    stage.style.height = z < 1 ? `${Math.ceil((sheet.offsetHeight || 1123) * z)}px` : 'auto';
+  }
+}
+
 function renderCv() {
   const s = state();
   const sheet = el('cvSheet');
@@ -567,7 +603,6 @@ function renderCv() {
   sheet.className = `cv-sheet template-${s.template} ${fontClass} density-${s.density}`;
   sheet.dir = lang === 'fa' ? 'rtl' : 'ltr';
   sheet.style.setProperty('--cv-accent', s.accent || '#0f294a');
-  if (el('zoomStage')) el('zoomStage').style.transform = `scale(${s.zoom || '1'})`;
   sheet.replaceChildren();
 
   const contactBits = [s.email, s.phone, s.location, s.citizenship, s.website, s.github, s.linkedin].filter(Boolean);
@@ -693,6 +728,7 @@ function renderCv() {
     if (tplMeta.layout === 'sidebar-right') sheet.append(mainCol, sidebar);
     else sheet.append(sidebar, mainCol);
   }
+  requestAnimationFrame(applyPreviewScale);
 }
 
 function computeAtsScore() {
@@ -767,7 +803,20 @@ async function importFromGithub() {
   const user = input.value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/.*$/, '');
   if (!user) return;
   status.textContent = 'Fetching GitHub profile & repositories...';
-  try {
+  if (el('mobEditBtn') && el('mobPreviewBtn')) {
+  const setMobView = (mode) => {
+    document.body.dataset.mobileView = mode;
+    el('mobEditBtn').classList.toggle('active', mode === 'edit');
+    el('mobPreviewBtn').classList.toggle('active', mode === 'preview');
+    if (mode === 'preview') requestAnimationFrame(applyPreviewScale);
+  };
+  document.body.dataset.mobileView = 'edit';
+  el('mobEditBtn').addEventListener('click', () => setMobView('edit'));
+  el('mobPreviewBtn').addEventListener('click', () => setMobView('preview'));
+}
+window.addEventListener('resize', applyPreviewScale);
+
+try {
     const [uRes, rRes] = await Promise.all([
       fetch(`https://api.github.com/users/${encodeURIComponent(user)}`),
       fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?sort=updated&per_page=5`),
@@ -804,7 +853,20 @@ async function importFromOrcid() {
   const oid = input.value.trim();
   if (!oid) return;
   status.textContent = 'Querying ORCID...';
-  try {
+  if (el('mobEditBtn') && el('mobPreviewBtn')) {
+  const setMobView = (mode) => {
+    document.body.dataset.mobileView = mode;
+    el('mobEditBtn').classList.toggle('active', mode === 'edit');
+    el('mobPreviewBtn').classList.toggle('active', mode === 'preview');
+    if (mode === 'preview') requestAnimationFrame(applyPreviewScale);
+  };
+  document.body.dataset.mobileView = 'edit';
+  el('mobEditBtn').addEventListener('click', () => setMobView('edit'));
+  el('mobPreviewBtn').addEventListener('click', () => setMobView('preview'));
+}
+window.addEventListener('resize', applyPreviewScale);
+
+try {
     const res = await fetch(`https://pub.orcid.org/v3.0/${encodeURIComponent(oid)}/works`, {
       headers: { Accept: 'application/json' },
     });
@@ -836,7 +898,20 @@ async function importFromDoi() {
   const doi = input.value.trim().replace(/^https?:\/\/doi\.org\//i, '');
   if (!doi) return;
   status.textContent = 'Resolving DOI via Crossref...';
-  try {
+  if (el('mobEditBtn') && el('mobPreviewBtn')) {
+  const setMobView = (mode) => {
+    document.body.dataset.mobileView = mode;
+    el('mobEditBtn').classList.toggle('active', mode === 'edit');
+    el('mobPreviewBtn').classList.toggle('active', mode === 'preview');
+    if (mode === 'preview') requestAnimationFrame(applyPreviewScale);
+  };
+  document.body.dataset.mobileView = 'edit';
+  el('mobEditBtn').addEventListener('click', () => setMobView('edit'));
+  el('mobPreviewBtn').addEventListener('click', () => setMobView('preview'));
+}
+window.addEventListener('resize', applyPreviewScale);
+
+try {
     const res = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
     if (!res.ok) throw new Error(`DOI not found (${res.status})`);
     const { message: m } = await res.json();
@@ -1023,6 +1098,19 @@ Object.keys(TEXT_FIELDS).forEach((id) => {
   const inp = el(id);
   if (inp) inp.addEventListener('input', (e) => { state()[TEXT_FIELDS[id]] = e.target.value; renderAll(); });
 });
+
+if (el('mobEditBtn') && el('mobPreviewBtn')) {
+  const setMobView = (mode) => {
+    document.body.dataset.mobileView = mode;
+    el('mobEditBtn').classList.toggle('active', mode === 'edit');
+    el('mobPreviewBtn').classList.toggle('active', mode === 'preview');
+    if (mode === 'preview') requestAnimationFrame(applyPreviewScale);
+  };
+  document.body.dataset.mobileView = 'edit';
+  el('mobEditBtn').addEventListener('click', () => setMobView('edit'));
+  el('mobPreviewBtn').addEventListener('click', () => setMobView('preview'));
+}
+window.addEventListener('resize', applyPreviewScale);
 
 try {
   const saved = localStorage.getItem(STORAGE_KEY);

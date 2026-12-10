@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=7" />
+    <link rel="stylesheet" href="./styles.css?v=8" />
   </head>
   <body>
     <header class="topbar no-print">
@@ -41,6 +41,11 @@
         <button class="btn primary" id="btnPrintPdf" type="button">Export PDF</button>
       </div>
     </header>
+
+    <div class="mobile-mode-bar no-print" id="mobileModeBar">
+      <button class="mob-mode-btn active" id="mobEditBtn" type="button">✏️ Editor</button>
+      <button class="mob-mode-btn" id="mobPreviewBtn" type="button">📄 Live A4 Preview</button>
+    </div>
 
     <main class="workspace">
       <aside class="editor no-print">
@@ -224,6 +229,6 @@
       </div>
     </div>
 
-    <script src="./app.js?v=7"></script>
+    <script src="./app.js?v=8"></script>
   </body>
 </html>

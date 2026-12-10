@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'academiccv_studio_profiles_v4';
+const STORAGE_KEY = 'academiccv_studio_profiles_v5';
 const DEFAULT_ORDER = ['education', 'experience', 'publications', 'projects', 'teaching', 'awards', 'volunteering', 'references'];
 
 const TEMPLATES = [
@@ -18,7 +18,7 @@ const TEMPLATES = [
   { id: 'timeline', cat: 'creative', nameEn: 'Career Timeline', nameFa: 'خط زمانی (Timeline)', descEn: 'Vertical milestone timeline markers', descFa: 'نمایش سوابق روی خط زمانی عمودی', layout: 'top' },
   { id: 'editorial', cat: 'creative', nameEn: 'Editorial Magazine', nameFa: 'ادیتوریال مجله‌ای', descEn: 'Clean magazine typography & whitespace', descFa: 'صفحه‌آرایی مجله‌ای با فضای تنفس بالا', layout: 'top' },
   { id: 'nordic', cat: 'creative', nameEn: 'Nordic Minimal', nameFa: 'نوردیک مینیمال', descEn: 'Soft Scandinavian muted palette', descFa: 'پالت ملایم و مینیمال اسکاندیناوی', layout: 'sidebar-left' },
-  { id: 'europass', cat: 'ats', nameEn: 'Europass Academic', nameFa: 'یوروپس اروپایی', descEn: 'EU-standard structured academic CV', descFa: 'استاندارد رسمی اتحادیه اروپا', layout: 'sidebar-left' },
+  { id: 'europass', cat: 'ats', nameEn: 'Europass Academic', nameFa: 'یوروپس اروپایی', descEn: 'EU-standard structured academic CV', descFa: 'استاندارد رسمی اتحادیه اروپا', layout: 'top' },
   { id: 'ats', cat: 'ats', nameEn: 'Strict Minimal ATS', nameFa: 'استاندارد خالص ATS', descEn: '100% parser-safe single column', descFa: 'تک‌ستونه بدون گرافیک برای ربات‌های ATS', layout: 'top' },
   { id: 'canopy', cat: 'ats', nameEn: 'Global Grad / Visa', nameFa: 'اپلای و ویزای تحصیلی', descEn: 'Balanced layout for scholarships & visas', descFa: 'مناسب اپلای تحصیلی، فاند و سفارت', layout: 'top' },
   { id: 'mono-compact', cat: 'ats', nameEn: 'Mono Compact 1-Page', nameFa: 'تک‌صفحه‌ای مونو', descEn: 'Maximum content density in 1 A4 page', descFa: 'حداکثر اطلاعات در یک صفحه A4', layout: 'top' },
@@ -62,8 +62,10 @@ const UI_I18N = {
     uiPreviewHint: 'Live A4 Preview — Click any text on the CV to edit inline',
     hCoverModal: 'Cover Letter / Statement of Purpose Generator',
     uiLoadJson: 'Load JSON',
-    btnUndo: 'Undo',
-    btnRedo: 'Redo',
+    btnUndo: '↩',
+    btnRedo: '↪',
+    undoTitle: 'Undo',
+    redoTitle: 'Redo',
     btnCoverLetter: 'Cover Letter',
     btnPrintPdf: 'PDF / Print',
     btnExportTex: '.tex (LaTeX)',
@@ -111,8 +113,10 @@ const UI_I18N = {
     uiPreviewHint: 'پیش‌نمایش زنده A4 — روی هر متن در رزومه کلیک کنید تا مستقیماً ویرایش شود',
     hCoverModal: 'سازنده انگیزه‌نامه و کاورلتر (Cover Letter / SOP)',
     uiLoadJson: 'باز کردن JSON',
-    btnUndo: 'بازگشت',
-    btnRedo: 'تکرار',
+    btnUndo: '↩',
+    btnRedo: '↪',
+    undoTitle: 'بازگشت',
+    redoTitle: 'تکرار',
     btnCoverLetter: 'انگیزه‌نامه',
     btnPrintPdf: 'خروجی PDF / چاپ',
     btnExportTex: 'خروجی LaTeX',
@@ -134,9 +138,42 @@ const UI_I18N = {
   },
 };
 
+const PLACEHOLDERS_I18N = {
+  en: {
+    fName: 'Full Name', fHeadline: 'Headline / Role', fEmail: 'Email', fPhone: 'Phone',
+    fLocation: 'Location', fCitizenship: 'Nationality / Work Auth', fGithub: 'GitHub URL',
+    fLinkedin: 'LinkedIn URL', fWebsite: 'Website / Google Scholar URL',
+    fSummary: 'Research Interests / Professional Summary...',
+    fResearchInterests: 'Research Interests (comma-separated)',
+    fTestScores: 'Test Scores (e.g. IELTS 7.5 • GRE 324)',
+    fLanguages: 'Languages (e.g. Persian, English)',
+    fSkills: 'Technical Skills (comma-separated)',
+    ghUser: 'GitHub username', orcidInput: 'ORCID iD',
+    doiInput: 'DOI (e.g. 10.1109/5.771073)', bibInput: 'Paste BibTeX (@article{...})...',
+    jdInput: 'Paste target Job Description or PhD Call...',
+    itemTitle: 'Title / Degree / Role', itemSub: 'Institution / Venue / Stack',
+    itemDate: 'Date / Year', itemDesc: 'Description / Impact / Link',
+  },
+  fa: {
+    fName: 'نام و نام خانوادگی', fHeadline: 'عنوان شغلی یا پژوهشی', fEmail: 'ایمیل', fPhone: 'شماره تماس',
+    fLocation: 'شهر و کشور', fCitizenship: 'ملیت / وضعیت اقامت', fGithub: 'آدرس گیت‌هاب',
+    fLinkedin: 'آدرس لینکدین', fWebsite: 'وب‌سایت یا گوگل اسکالر',
+    fSummary: 'خلاصه حرفه‌ای یا علایق پژوهشی...',
+    fResearchInterests: 'علایق پژوهشی (با ویرگول جدا کنید)',
+    fTestScores: 'نمرات آزمون‌ها (مثلاً IELTS 7.5 • GRE 324)',
+    fLanguages: 'زبان‌ها (مثلاً فارسی، انگلیسی)',
+    fSkills: 'مهارت‌های فنی (با ویرگول جدا کنید)',
+    ghUser: 'نام کاربری گیت‌هاب', orcidInput: 'شناسه ORCID',
+    doiInput: 'شناسه DOI (مثلاً 10.1109/5.771073)', bibInput: 'متن BibTeX را پیست کنید...',
+    jdInput: 'متن شرح شغل یا پوزیشن دکتری را پیست کنید...',
+    itemTitle: 'عنوان / مدرک / نقش', itemSub: 'دانشگاه / شرکت / فناوری‌ها',
+    itemDate: 'تاریخ / سال', itemDesc: 'توضیحات / دستاورد / لینک',
+  },
+};
+
 const LABELS = {
-  en: { summary: 'Summary', education: 'Education', experience: 'Research & Experience', publications: 'Publications', projects: 'Selected Projects', teaching: 'Teaching & Mentoring', awards: 'Honors & Certifications', volunteering: 'Volunteering & Leadership', references: 'References', languages: 'Languages', skills: 'Technical Skills', contact: 'Contact' },
-  fa: { summary: 'خلاصه پژوهشی و حرفه‌ای', education: 'تحصیلات', experience: 'سوابق پژوهشی و کاری', publications: 'انتشارات و مقالات', projects: 'پروژه‌های منتخب', teaching: 'سوابق تدریس و منتورینگ', awards: 'افتخارات و گواهینامه‌ها', volunteering: 'فعالیت‌های داوطلبانه و رهبری', references: 'معرف‌ها', languages: 'زبان‌ها', skills: 'مهارت‌های فنی', contact: 'اطلاعات تماس' },
+  en: { summary: 'Summary', researchInterests: 'Research Interests', testScores: 'Test Scores', education: 'Education', experience: 'Research & Experience', publications: 'Publications', projects: 'Selected Projects', teaching: 'Teaching & Mentoring', awards: 'Honors & Certifications', volunteering: 'Volunteering & Leadership', references: 'References', languages: 'Languages', skills: 'Technical Skills', contact: 'Contact' },
+  fa: { summary: 'خلاصه پژوهشی و حرفه‌ای', researchInterests: 'علایق پژوهشی', testScores: 'نمرات آزمون‌های بین‌المللی', education: 'تحصیلات', experience: 'سوابق پژوهشی و کاری', publications: 'انتشارات و مقالات', projects: 'پروژه‌های منتخب', teaching: 'سوابق تدریس و منتورینگ', awards: 'افتخارات و گواهینامه‌ها', volunteering: 'فعالیت‌های داوطلبانه و رهبری', references: 'معرف‌ها', languages: 'زبان‌ها', skills: 'مهارت‌های فنی', contact: 'اطلاعات تماس' },
 };
 
 const PROFILES = {
@@ -145,10 +182,12 @@ const PROFILES = {
     sectionOrder: [...DEFAULT_ORDER], hiddenSections: ['volunteering'],
     name: 'Amirhosein Mirzanejad',
     headline: 'AI Engineer & Researcher • Machine Learning & NLP (University of Tehran)',
-    email: 'AM.mirzanejad@gmail.com', phone: '', location: 'Tehran, Iran',
+    email: 'AM.mirzanejad@gmail.com', phone: '', location: 'Tehran, Iran', citizenship: 'Iranian',
     website: 'https://am-mirzanejad.github.io/university-of-tehran-thesis-generator/',
     github: 'https://github.com/AM-mirzanejad', linkedin: 'https://www.linkedin.com/in/am-mirzanejad',
     summary: 'AI & Software Engineer focused on Machine Learning, Deep Learning, and automated scientific & developer tooling.',
+    researchInterests: 'Machine Learning, NLP, Automated Scientific Tooling, Clinical AI',
+    testScores: '',
     education: [{ title: 'B.Sc. / Graduate Studies in Software & AI Engineering', sub: 'University of Tehran', date: '2022 – Present', desc: 'Focus: Machine Learning, NLP, Automated Systems' }],
     experience: [
       { title: 'Open-Source Maintainer & AI Engineer', sub: 'Tehran Thesis & RepoPulse', date: '2024 – Present', desc: 'Built zero-server A4 LaTeX studio for 29 faculties & Python AST security auditor (98/100 A+)' },
@@ -173,10 +212,12 @@ const PROFILES = {
     hiddenSections: ['teaching', 'references', 'volunteering'],
     name: 'Amirhosein Mirzanejad',
     headline: 'AI & Full-Stack Software Engineer • Python / TypeScript / ML',
-    email: 'AM.mirzanejad@gmail.com', phone: '', location: 'Tehran, Iran',
+    email: 'AM.mirzanejad@gmail.com', phone: '', location: 'Tehran, Iran', citizenship: '',
     website: 'https://am-mirzanejad.github.io/RepoPulse/',
     github: 'https://github.com/AM-mirzanejad', linkedin: 'https://www.linkedin.com/in/am-mirzanejad',
     summary: 'Software & AI Engineer shipping production ML pipelines, AST static-analysis CLIs, and interactive TypeScript web applications.',
+    researchInterests: '',
+    testScores: '',
     education: [{ title: 'Software & AI Engineering', sub: 'University of Tehran', date: '2022 – Present', desc: 'Machine Learning & Distributed Systems' }],
     experience: [{ title: 'Lead Creator — Tehran Thesis & RepoPulse', sub: 'Open-Source', date: '2024 – Present', desc: 'Shipped 4 live web platforms, Python CLI tools, and automated GitHub Actions pipelines' }],
     publications: [],
@@ -194,10 +235,12 @@ const PROFILES = {
     sectionOrder: [...DEFAULT_ORDER], hiddenSections: ['volunteering'],
     name: 'امیرحسین میرزانژاد',
     headline: 'مهندس هوش مصنوعی و نرم‌افزار • دانشگاه تهران',
-    email: 'AM.mirzanejad@gmail.com', phone: '', location: 'تهران، ایران',
+    email: 'AM.mirzanejad@gmail.com', phone: '', location: 'تهران، ایران', citizenship: 'ایران',
     website: 'https://am-mirzanejad.github.io/university-of-tehran-thesis-generator/',
     github: 'https://github.com/AM-mirzanejad', linkedin: 'https://www.linkedin.com/in/am-mirzanejad',
     summary: 'پژوهشگر و مهندس یادگیری ماشین، یادگیری عمیق و توسعه‌دهندهٔ سامانه‌های متن‌باز دانشگاهی و ابزارهای تحلیل کد.',
+    researchInterests: 'یادگیری ماشین، پردازش زبان طبیعی، مهندسی نرم‌افزار خودکار',
+    testScores: '',
     education: [{ title: 'مهندسی نرم‌افزار و هوش مصنوعی', sub: 'دانشگاه تهران', date: '۱۴۰۱ – اکنون', desc: 'تمرکز: یادگیری ماشین، پردازش زبان طبیعی و مهندسی سیستم‌ها' }],
     experience: [{ title: 'توسعه‌دهنده و نگه‌دارنده متن‌باز', sub: 'تهران تز و RepoPulse', date: '۱۴۰۳ – اکنون', desc: 'طراحی استودیوی آنلاین پایان‌نامه برای ۲۹ دانشکده و ابزار تحلیل امنیت کد' }],
     publications: [{ title: 'سامانه خودکار تولید و ویرایش استاندارد پایان‌نامه‌های دانشگاهی در مرورگر', sub: 'گزارش فنی', date: '۱۴۰۵', desc: 'https://github.com/AM-mirzanejad/university-of-tehran-thesis-generator' }],
@@ -224,7 +267,22 @@ const LIST_IDS = {
   volunteering: 'listVolunteering',
   references: 'listReferences',
 };
-const TEXT_IDS = ['Name', 'Headline', 'Email', 'Phone', 'Location', 'Website', 'Github', 'Linkedin', 'Summary', 'Languages', 'Skills'];
+const TEXT_FIELDS = {
+  fName: 'name',
+  fHeadline: 'headline',
+  fEmail: 'email',
+  fPhone: 'phone',
+  fLocation: 'location',
+  fCitizenship: 'citizenship',
+  fWebsite: 'website',
+  fGithub: 'github',
+  fLinkedin: 'linkedin',
+  fSummary: 'summary',
+  fResearchInterests: 'researchInterests',
+  fTestScores: 'testScores',
+  fLanguages: 'languages',
+  fSkills: 'skills',
+};
 
 let activeProfile = 'phd';
 let activeCategory = 'all';
@@ -298,8 +356,27 @@ function applyUiLanguage() {
 
   const dict = UI_I18N[lang];
   Object.keys(dict).forEach((id) => {
+    if (id === 'undoTitle' || id === 'redoTitle') return;
     const target = el(id);
     if (target) target.textContent = dict[id];
+  });
+  if (el('btnUndo')) el('btnUndo').title = dict.undoTitle;
+  if (el('btnRedo')) el('btnRedo').title = dict.redoTitle;
+
+  const ph = PLACEHOLDERS_I18N[lang];
+  Object.keys(ph).forEach((id) => {
+    const inp = el(id);
+    if (inp && 'placeholder' in inp) inp.placeholder = ph[id];
+  });
+
+  const optMap = {
+    fontSelect: lang === 'fa' ? ['فونت: خودکار', 'سریـف (LaTeX)', 'مدرن (Sans)', 'تایپ‌رایتری (Mono)'] : ['Font: Auto', 'LaTeX Serif', 'Modern Sans', 'Tech Mono'],
+    densitySelect: lang === 'fa' ? ['متعادل', 'فشرده (تک‌صفحه‌ای)', 'باز و خوانا'] : ['Balanced', 'Compact (1-Page)', 'Spacious'],
+  };
+  Object.keys(optMap).forEach((selId) => {
+    const sel = el(selId);
+    if (!sel) return;
+    optMap[selId].forEach((txt, i) => { if (sel.options[i]) sel.options[i].textContent = txt; });
   });
 
   document.querySelectorAll('[data-add]').forEach((btn) => {
@@ -400,7 +477,9 @@ function renderEditorList(section) {
   if (!wrap) return;
   wrap.replaceChildren();
   const items = state()[section] || [];
-  const ui = UI_I18N[state().lang === 'fa' ? 'fa' : 'en'];
+  const lang = state().lang === 'fa' ? 'fa' : 'en';
+  const ui = UI_I18N[lang];
+  const ph = PLACEHOLDERS_I18N[lang];
 
   items.forEach((item, idx) => {
     const card = node('div', 'item-card');
@@ -408,22 +487,22 @@ function renderEditorList(section) {
 
     const inTitle = document.createElement('input');
     inTitle.value = item.title || '';
-    inTitle.placeholder = 'Title / Degree / Role';
+    inTitle.placeholder = ph.itemTitle;
     inTitle.addEventListener('input', (e) => { item.title = e.target.value; renderAll(); });
 
     const inSub = document.createElement('input');
     inSub.value = item.sub || '';
-    inSub.placeholder = 'Institution / Venue / Stack';
+    inSub.placeholder = ph.itemSub;
     inSub.addEventListener('input', (e) => { item.sub = e.target.value; renderAll(); });
     row1.append(inTitle, inSub);
 
     const row2 = node('div', 'grid2');
     const inDate = document.createElement('input');
     inDate.value = item.date || '';
-    inDate.placeholder = 'Date / Year';
+    inDate.placeholder = ph.itemDate;
     inDate.addEventListener('input', (e) => { item.date = e.target.value; renderAll(); });
 
-    const del = node('button', 'btn btn-ghost btn-xs', ui.del);
+    const del = node('button', 'mini-btn del', ui.del);
     del.type = 'button';
     del.addEventListener('click', () => {
       pushHistory();
@@ -436,7 +515,7 @@ function renderEditorList(section) {
     const inDesc = document.createElement('textarea');
     inDesc.rows = 2;
     inDesc.value = item.desc || '';
-    inDesc.placeholder = 'Description / Impact / Link';
+    inDesc.placeholder = ph.itemDesc;
     inDesc.addEventListener('input', (e) => { item.desc = e.target.value; renderAll(); });
 
     card.append(row1, row2, inDesc);
@@ -450,25 +529,25 @@ function renderSectionBlock(sec, labels) {
   if (!items.length || s.hiddenSections.includes(sec)) return null;
 
   const box = node('section', 'cv-section');
-  box.appendChild(node('h2', 'cv-h2', labels[sec] || sec));
+  box.appendChild(node('h3', '', labels[sec] || sec));
 
   items.forEach((item) => {
-    const entry = node('div', 'cv-entry');
-    const head = node('div', 'cv-entry-head');
-    const t = node('span', 'cv-entry-title', item.title || '');
+    const entry = node('div', 'cv-item');
+    const head = node('div', 'cv-item-head');
+    const t = node('span', '', item.title || '');
     makeEditable(t, (v) => { item.title = v; renderEditorList(sec); });
-    const d = node('span', 'cv-entry-date', item.date || '');
+    const d = node('span', '', item.date || '');
     makeEditable(d, (v) => { item.date = v; renderEditorList(sec); });
     head.append(t, d);
     entry.appendChild(head);
 
     if (item.sub) {
-      const sub = node('div', 'cv-entry-sub', item.sub);
+      const sub = node('div', 'cv-item-sub', item.sub);
       makeEditable(sub, (v) => { item.sub = v; renderEditorList(sec); });
       entry.appendChild(sub);
     }
     if (item.desc) {
-      const desc = node('p', 'cv-entry-desc', item.desc);
+      const desc = node('p', 'cv-item-desc', item.desc);
       makeEditable(desc, (v) => { item.desc = v; renderEditorList(sec); });
       entry.appendChild(desc);
     }
@@ -488,70 +567,37 @@ function renderCv() {
   sheet.className = `cv-sheet template-${s.template} ${fontClass} density-${s.density}`;
   sheet.dir = lang === 'fa' ? 'rtl' : 'ltr';
   sheet.style.setProperty('--cv-accent', s.accent || '#0f294a');
-  sheet.style.transform = `scale(${s.zoom || '1'})`;
+  if (el('zoomStage')) el('zoomStage').style.transform = `scale(${s.zoom || '1'})`;
   sheet.replaceChildren();
 
-  const header = node('header', 'cv-header');
-  if (s.showPhoto && s.photoData) {
-    const img = document.createElement('img');
-    img.className = 'cv-photo';
-    img.src = s.photoData;
-    img.alt = s.name || 'Profile Photo';
-    header.appendChild(img);
-  }
-  const hText = node('div', 'cv-header-text');
-  const nameEl = node('h1', 'cv-name', s.name || '');
-  makeEditable(nameEl, (v) => { s.name = v; if (el('fName')) el('fName').value = v; });
-  const headEl = node('p', 'cv-headline', s.headline || '');
-  makeEditable(headEl, (v) => { s.headline = v; if (el('fHeadline')) el('fHeadline').value = v; });
-  hText.append(nameEl, headEl);
-
-  const contactBits = [s.email, s.phone, s.location, s.website, s.github, s.linkedin].filter(Boolean);
-  if (contactBits.length) {
-    hText.appendChild(node('p', 'cv-contact', contactBits.join('  •  ')));
-  }
-  header.appendChild(hText);
-
+  const contactBits = [s.email, s.phone, s.location, s.citizenship, s.website, s.github, s.linkedin].filter(Boolean);
   const tplMeta = TEMPLATES.find((t) => t.id === s.template) || TEMPLATES[0];
   const isTwoCol = tplMeta.layout === 'sidebar-left' || tplMeta.layout === 'sidebar-right';
 
-  const makeSideColumn = () => {
-    const aside = node('aside', 'cv-aside');
-    if (contactBits.length) {
-      const cSec = node('section', 'cv-section');
-      cSec.appendChild(node('h2', 'cv-h2', labels.contact));
-      contactBits.forEach((b) => cSec.appendChild(node('div', 'cv-aside-item', b)));
-      aside.appendChild(cSec);
-    }
-    if (s.skills) {
-      const skSec = node('section', 'cv-section');
-      skSec.appendChild(node('h2', 'cv-h2', labels.skills));
-      const chips = node('div', 'cv-chips');
-      s.skills.split(',').map((x) => x.trim()).filter(Boolean).forEach((skill) => {
-        chips.appendChild(node('span', 'cv-chip', skill));
-      });
-      skSec.appendChild(chips);
-      aside.appendChild(skSec);
-    }
-    if (s.languages) {
-      const lSec = node('section', 'cv-section');
-      lSec.appendChild(node('h2', 'cv-h2', labels.languages));
-      const p = node('p', 'cv-entry-desc', s.languages);
-      makeEditable(p, (v) => { s.languages = v; if (el('fLanguages')) el('fLanguages').value = v; });
-      lSec.appendChild(p);
-      aside.appendChild(lSec);
-    }
-    return aside;
+  const makeSkillsChips = () => {
+    const chips = node('div', 'cv-skills');
+    (s.skills || '').split(',').map((x) => x.trim()).filter(Boolean).forEach((skill) => {
+      chips.appendChild(node('span', 'cv-skill', skill));
+    });
+    return chips;
   };
 
-  const mainCol = node('div', 'cv-main');
+  const mainCol = node('div', isTwoCol ? 'cv-main' : '');
   if (s.summary) {
     const sumSec = node('section', 'cv-section');
-    sumSec.appendChild(node('h2', 'cv-h2', labels.summary));
+    sumSec.appendChild(node('h3', '', labels.summary));
     const sumP = node('p', 'cv-summary', s.summary);
     makeEditable(sumP, (v) => { s.summary = v; if (el('fSummary')) el('fSummary').value = v; });
     sumSec.appendChild(sumP);
     mainCol.appendChild(sumSec);
+  }
+  if (s.researchInterests) {
+    const riSec = node('section', 'cv-section');
+    riSec.appendChild(node('h3', '', labels.researchInterests));
+    const riP = node('p', 'cv-item-desc', s.researchInterests);
+    makeEditable(riP, (v) => { s.researchInterests = v; if (el('fResearchInterests')) el('fResearchInterests').value = v; });
+    riSec.appendChild(riP);
+    mainCol.appendChild(riSec);
   }
   s.sectionOrder.forEach((sec) => {
     const blk = renderSectionBlock(sec, labels);
@@ -559,29 +605,93 @@ function renderCv() {
   });
 
   if (!isTwoCol) {
+    const header = node('header', 'cv-header');
+    const hText = node('div', '');
+    const nameEl = node('h2', '', s.name || '');
+    makeEditable(nameEl, (v) => { s.name = v; if (el('fName')) el('fName').value = v; });
+    const headEl = node('p', 'cv-headline', s.headline || '');
+    makeEditable(headEl, (v) => { s.headline = v; if (el('fHeadline')) el('fHeadline').value = v; });
+    hText.append(nameEl, headEl);
+    if (contactBits.length) {
+      const cWrap = node('div', 'cv-contact');
+      contactBits.forEach((b) => cWrap.appendChild(node('span', '', b)));
+      hText.appendChild(cWrap);
+    }
+    header.appendChild(hText);
+    if (s.showPhoto && s.photoData) {
+      const img = document.createElement('img');
+      img.className = 'cv-photo';
+      img.src = s.photoData;
+      img.alt = s.name || 'Profile Photo';
+      header.appendChild(img);
+    }
+
     if (s.skills) {
       const skSec = node('section', 'cv-section');
-      skSec.appendChild(node('h2', 'cv-h2', labels.skills));
-      const p = node('p', 'cv-entry-desc', s.skills);
-      makeEditable(p, (v) => { s.skills = v; if (el('fSkills')) el('fSkills').value = v; });
-      skSec.appendChild(p);
+      skSec.appendChild(node('h3', '', labels.skills));
+      skSec.appendChild(makeSkillsChips());
       mainCol.appendChild(skSec);
+    }
+    if (s.testScores) {
+      const tsSec = node('section', 'cv-section');
+      tsSec.appendChild(node('h3', '', labels.testScores));
+      const p = node('p', 'cv-item-desc', s.testScores);
+      makeEditable(p, (v) => { s.testScores = v; if (el('fTestScores')) el('fTestScores').value = v; });
+      tsSec.appendChild(p);
+      mainCol.appendChild(tsSec);
     }
     if (s.languages) {
       const lSec = node('section', 'cv-section');
-      lSec.appendChild(node('h2', 'cv-h2', labels.languages));
-      const p = node('p', 'cv-entry-desc', s.languages);
+      lSec.appendChild(node('h3', '', labels.languages));
+      const p = node('p', 'cv-item-desc', s.languages);
       makeEditable(p, (v) => { s.languages = v; if (el('fLanguages')) el('fLanguages').value = v; });
       lSec.appendChild(p);
       mainCol.appendChild(lSec);
     }
     sheet.append(header, mainCol);
   } else {
-    const bodyGrid = node('div', 'cv-grid-body');
-    const aside = makeSideColumn();
-    if (tplMeta.layout === 'sidebar-right') bodyGrid.append(mainCol, aside);
-    else bodyGrid.append(aside, mainCol);
-    sheet.append(header, bodyGrid);
+    const sidebar = node('aside', 'cv-sidebar');
+    if (s.showPhoto && s.photoData) {
+      const img = document.createElement('img');
+      img.className = 'cv-photo';
+      img.src = s.photoData;
+      img.alt = s.name || 'Profile Photo';
+      sidebar.appendChild(img);
+    }
+    const nameEl = node('h2', '', s.name || '');
+    makeEditable(nameEl, (v) => { s.name = v; if (el('fName')) el('fName').value = v; });
+    const headEl = node('p', '', s.headline || '');
+    makeEditable(headEl, (v) => { s.headline = v; if (el('fHeadline')) el('fHeadline').value = v; });
+    sidebar.append(nameEl, headEl);
+
+    if (contactBits.length) {
+      const cSec = node('div', '');
+      cSec.appendChild(node('h3', '', labels.contact));
+      contactBits.forEach((b) => cSec.appendChild(node('p', '', b)));
+      sidebar.appendChild(cSec);
+    }
+    if (s.skills) {
+      const skSec = node('div', '');
+      skSec.appendChild(node('h3', '', labels.skills));
+      skSec.appendChild(makeSkillsChips());
+      sidebar.appendChild(skSec);
+    }
+    if (s.testScores) {
+      const tsSec = node('div', '');
+      tsSec.appendChild(node('h3', '', labels.testScores));
+      tsSec.appendChild(node('p', '', s.testScores));
+      sidebar.appendChild(tsSec);
+    }
+    if (s.languages) {
+      const lSec = node('div', '');
+      lSec.appendChild(node('h3', '', labels.languages));
+      const p = node('p', '', s.languages);
+      makeEditable(p, (v) => { s.languages = v; if (el('fLanguages')) el('fLanguages').value = v; });
+      lSec.appendChild(p);
+      sidebar.appendChild(lSec);
+    }
+    if (tplMeta.layout === 'sidebar-right') sheet.append(mainCol, sidebar);
+    else sheet.append(sidebar, mainCol);
   }
 }
 
@@ -633,6 +743,8 @@ function buildLatexSource() {
       if (item.desc) lines.push(`${escapeLatex(item.desc)}\\\\[4pt]`);
     });
   });
+  if (s.researchInterests) lines.push('\\section*{Research Interests}', escapeLatex(s.researchInterests));
+  if (s.testScores) lines.push('\\section*{Test Scores}', escapeLatex(s.testScores));
   if (s.skills) lines.push('\\section*{Technical Skills}', escapeLatex(s.skills));
   if (s.languages) lines.push('\\section*{Languages}', escapeLatex(s.languages));
   lines.push('\\end{document}');
@@ -816,9 +928,9 @@ function syncControlsFromState() {
   if (el('accentPicker')) el('accentPicker').value = s.accent;
   if (el('showPhoto')) el('showPhoto').checked = !!s.showPhoto;
 
-  TEXT_IDS.forEach((f) => {
-    const inp = el('f' + f);
-    if (inp) inp.value = s[f.toLowerCase()] || '';
+  Object.keys(TEXT_FIELDS).forEach((id) => {
+    const inp = el(id);
+    if (inp) inp.value = s[TEXT_FIELDS[id]] || '';
   });
 
   Object.keys(LIST_IDS).forEach(renderEditorList);
@@ -907,9 +1019,9 @@ document.querySelectorAll('[data-add]').forEach((btn) => {
   });
 });
 
-TEXT_IDS.forEach((f) => {
-  const inp = el('f' + f);
-  if (inp) inp.addEventListener('input', (e) => { state()[f.toLowerCase()] = e.target.value; renderAll(); });
+Object.keys(TEXT_FIELDS).forEach((id) => {
+  const inp = el(id);
+  if (inp) inp.addEventListener('input', (e) => { state()[TEXT_FIELDS[id]] = e.target.value; renderAll(); });
 });
 
 try {

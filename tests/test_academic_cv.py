@@ -1,5 +1,6 @@
 """Tests for AcademicCV-Studio static assets, JS syntax, and security hygiene."""
 
+import re
 import subprocess
 import unittest
 from pathlib import Path
@@ -12,33 +13,39 @@ class TestAcademicCvStudio(unittest.TestCase):
         for rel in ("docs/index.html", "docs/styles.css", "docs/app.js"):
             self.assertTrue((ROOT / rel).is_file(), f"Missing {rel}")
 
-    def test_app_js_syntax_and_no_innerhtml(self) -> None:
+    def test_app_js_syntax_bilingual_and_20_templates(self) -> None:
         js = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
         self.assertNotIn(".innerHTML", js)
+        self.assertIn("UI_I18N", js)
+        self.assertIn("applyUiLanguage", js)
         self.assertIn("buildLatexSource", js)
         self.assertIn("importFromGithub", js)
+        self.assertIn("parseLinkedInText", js)
+        self.assertIn("matchJobDescription", js)
+
+        tpl_ids = re.findall(r"\{\s*id:\s*'([^']+)',\s*cat:", js)
+        self.assertGreaterEqual(len(tpl_ids), 20, f"Expected >=20 templates, found {len(tpl_ids)}")
+
         proc = subprocess.run(["node", "--check", str(ROOT / "docs" / "app.js")], capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stderr)
 
-    def test_html_includes_bilingual_and_templates(self) -> None:
+    def test_html_includes_bilingual_and_gallery_containers(self) -> None:
         html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-        for tpl in (
-            "Academic Classic",
-            "Harvard / Ivy League CV",
-            "Modern AI (Left Sidebar)",
-            "Modern Split (Right Sidebar)",
-            "Executive Clean",
-            "Europass / European Academic",
-            "Silicon Valley Tech Compact",
-            "Strict Minimal ATS",
+        for token in (
+            "catPills",
+            "tplGrid",
+            "فارسی (RTL)",
+            "btnUndo",
+            "btnRedo",
+            "btnImportOrcid",
+            "btnImportDoi",
+            "btnImportBib",
+            "btnParseLinkedIn",
+            "btnMatchJd",
+            "btnCoverLetter",
+            "btnExportDoc",
         ):
-            self.assertIn(tpl, html)
-        self.assertIn("فارسی (RTL)", html)
-        self.assertIn("btnImportOrcid", html)
-        self.assertIn("btnImportDoi", html)
-        self.assertIn("btnImportBib", html)
-        self.assertIn("btnCoverLetter", html)
-        self.assertIn("btnExportDoc", html)
+            self.assertIn(token, html)
 
 
 if __name__ == "__main__":

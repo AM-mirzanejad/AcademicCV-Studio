@@ -689,21 +689,95 @@ async function importFromGithub() {
   }
 }
 
+function parseLinkedInSections(raw) {
+  const headings = {
+    about: 'about', summary: 'about', 'درباره من': 'about', درباره: 'about',
+    experience: 'experience', 'سوابق کاری': 'experience', 'تجربه کاری': 'experience',
+    education: 'education', تحصیلات: 'education',
+    skills: 'skills', 'top skills': 'skills', 'مهارت‌ها': 'skills', مهارتها: 'skills',
+    languages: 'languages', 'زبان‌ها': 'languages', زبانها: 'languages',
+    certifications: 'awards', 'licenses & certifications': 'awards', 'گواهینامه‌ها': 'awards',
+  };
+  const sections = { header: [], about: [], experience: [], education: [], skills: [], languages: [], awards: [] };
+  let current = 'header';
+  raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).forEach((line) => {
+    const key = line.replace(/[:：]$/, '').toLowerCase();
+    if (headings[key]) { current = headings[key]; return; }
+    sections[current].push(line);
+  });
+  return sections;
+}
+
+function parseLinkedInEntries(lines) {
+  const dateRe = /(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+)?(?:19|20|13|14)\d{2}\s*(?:[-–—toتا]+\s*(?:present|now|اکنون|تاکنون|(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+)?(?:19|20|13|14)\d{2}))?/i;
+  const entries = [];
+  let cur = null;
+  lines.forEach((line) => {
+    if (/^\d+\s+(?:yrs?|mos?)\b/i.test(line)) return;
+    if (dateRe.test(line) && cur) {
+      if (!cur.date) cur.date = line.match(dateRe)[0];
+      else cur.desc = [cur.desc, line].filter(Boolean).join(' • ');
+      return;
+    }
+    if (!cur || (cur.date && cur.title && cur.sub)) {
+      if (cur) entries.push(cur);
+      cur = { title: line, sub: '', date: '', desc: '' };
+    } else if (!cur.sub) {
+      cur.sub = line;
+    } else {
+      cur.desc = [cur.desc, line].filter(Boolean).join(' ');
+    }
+  });
+  if (cur && cur.title) entries.push(cur);
+  return entries;
+}
+
 function parseLinkedInText() {
   const box = el('liPaste');
   const status = el('importStatus');
   if (!box || !status) return;
   const raw = box.value.trim();
-  if (!raw) return;
+  const isFa = state().lang === 'fa';
+  if (!raw) {
+    status.textContent = isFa
+      ? 'ابتدا متن پروفایل یا PDF لینکدین را در کادر بالا پیست کنید.'
+      : 'Paste your LinkedIn profile or Save-to-PDF text in the box above first.';
+    return;
+  }
   pushHistory();
-  const lines = raw.split('\n').map((l) => l.trim()).filter(Boolean);
   const s = state();
-  if (lines[0]) s.name = lines[0];
-  if (lines[1]) s.headline = lines[1];
-  const rest = lines.slice(2).join(' ');
-  if (rest) s.summary = rest.slice(0, 420);
+  const sec = parseLinkedInSections(raw);
+
+  const emailMatch = raw.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+  if (emailMatch) s.email = emailMatch[0];
+  const ghMatch = raw.match(/https?:\/\/github\.com\/[A-Za-z0-9_.-]+/i);
+  if (ghMatch) s.github = ghMatch[0];
+  const liMatch = raw.match(/https?:\/\/(?:www\.)?linkedin\.com\/in\/[A-Za-z0-9_.-]+/i);
+  if (liMatch) s.linkedin = liMatch[0];
+
+  if (sec.header[0]) s.name = sec.header[0];
+  if (sec.header[1]) s.headline = sec.header[1];
+  if (sec.about.length) s.summary = sec.about.join(' ').slice(0, 500);
+  else if (sec.header.length > 2) s.summary = sec.header.slice(2).join(' ').slice(0, 500);
+
+  const expEntries = parseLinkedInEntries(sec.experience);
+  if (expEntries.length) s.experience = [...expEntries, ...(s.experience || [])];
+  const eduEntries = parseLinkedInEntries(sec.education);
+  if (eduEntries.length) s.education = [...eduEntries, ...(s.education || [])];
+  const awardEntries = parseLinkedInEntries(sec.awards);
+  if (awardEntries.length) s.awards = [...awardEntries, ...(s.awards || [])];
+
+  if (sec.skills.length) {
+    const newSkills = sec.skills.join(',').split(/[,•·|]/).map((x) => x.trim()).filter((x) => x && x.length < 40);
+    const merged = Array.from(new Set([...(s.skills || '').split(',').map((x) => x.trim()).filter(Boolean), ...newSkills]));
+    s.skills = merged.join(', ');
+  }
+  if (sec.languages.length) s.languages = sec.languages.join(', ');
+
   syncControlsFromState();
-  status.textContent = 'Parsed LinkedIn profile text into Name, Headline & Summary.';
+  status.textContent = isFa
+    ? `از لینکدین استخراج شد: ${expEntries.length} سابقه کاری، ${eduEntries.length} تحصیلات، ${sec.skills.length ? 'مهارت‌ها، ' : ''}نام و خلاصه.`
+    : `Extracted from LinkedIn: ${expEntries.length} experience, ${eduEntries.length} education, ${sec.skills.length ? 'skills, ' : ''}headline & summary.`;
 }
 
 async function importFromOrcid() {
@@ -892,10 +966,25 @@ if (el('btnParseLinkedIn')) el('btnParseLinkedIn').addEventListener('click', par
 if (el('btnLinkLinkedIn')) {
   el('btnLinkLinkedIn').addEventListener('click', () => {
     const val = el('liHandle')?.value.trim();
-    if (!val) return;
+    const status = el('importStatus');
+    const isFa = state().lang === 'fa';
+    if (!val) {
+      if (status) {
+        status.textContent = isFa
+          ? 'آیدی یا لینک لینکدین خود را وارد کنید.'
+          : 'Enter your LinkedIn handle or profile URL first.';
+      }
+      return;
+    }
     pushHistory();
-    state().linkedin = val.startsWith('http') ? val : `https://www.linkedin.com/in/${val.replace(/^@/, '')}`;
+    const normalized = val.startsWith('http') ? val : `https://www.linkedin.com/in/${val.replace(/^@/, '')}`;
+    state().linkedin = normalized;
     syncControlsFromState();
+    if (status) {
+      status.textContent = isFa
+        ? `لینک لینکدین (${normalized}) در رزومه ثبت شد. نکته: لینکدین اجازهٔ خواندن مستقیم از مرورگر را نمی‌دهد؛ برای استخراج خودکار سوابق، متن پروفایل یا PDF لینکدین را در کادر پایین پیست کنید.`
+        : `LinkedIn URL (${normalized}) added to CV. Note: LinkedIn blocks direct browser scraping — paste your profile or Save-to-PDF text below to extract Experience, Education & Skills.`;
+    }
   });
 }
 if (el('btnImportOrcid')) el('btnImportOrcid').addEventListener('click', importFromOrcid);

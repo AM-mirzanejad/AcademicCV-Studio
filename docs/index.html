@@ -7,14 +7,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=6" />
+    <link rel="stylesheet" href="./styles.css?v=7" />
   </head>
   <body>
     <header class="topbar no-print">
       <div class="brand">
         <span class="logo-dot">🎓</span>
         <div>
-          <h1>AcademicCV Studio <span class="badge-pro">PRO</span></h1>
+          <h1>AcademicCV Studio <span class="badge-pro">v1.0</span></h1>
           <p id="uiSubtitle">20 Templates • Bilingual EN/FA • Inline A4 Edit • PDF / LaTeX / Word</p>
         </div>
       </div>
@@ -29,9 +29,11 @@
           <option value="en">English (LTR)</option>
           <option value="fa">فارسی (RTL)</option>
         </select>
-        <button class="btn" id="btnUndo" type="button" title="Undo">↩️</button>
-        <button class="btn" id="btnRedo" type="button" title="Redo">↪️</button>
+        <button class="btn icon-btn" id="btnUndo" type="button" title="Undo">↩</button>
+        <button class="btn icon-btn" id="btnRedo" type="button" title="Redo">↪</button>
+        <span class="toolbar-sep" aria-hidden="true"></span>
         <button class="btn" id="btnCoverLetter" type="button">✉️ Cover Letter</button>
+        <span class="toolbar-sep" aria-hidden="true"></span>
         <button class="btn" id="btnExportTex" type="button">LaTeX .tex</button>
         <button class="btn" id="btnExportDoc" type="button">Word .doc</button>
         <button class="btn" id="btnExportJson" type="button">JSON</button>
@@ -134,11 +136,6 @@
                 <button class="swatch" data-color="#1e293b" style="background:#1e293b" title="Slate" type="button"></button>
               </div>
               <input id="accentPicker" type="color" value="#0f294a" class="color-pick" />
-              <select id="zoomSelect" aria-label="Zoom">
-                <option value="1">100%</option>
-                <option value="0.9">90%</option>
-                <option value="0.75">75%</option>
-              </select>
             </div>
           </section>
 
@@ -193,6 +190,13 @@
       <section class="preview-wrap">
         <div class="preview-banner no-print">
           <span id="uiPreviewHint">✏️ Click any Name, Headline, Summary, or Item directly on the A4 sheet to edit inline!</span>
+          <div class="preview-controls">
+            <select id="zoomSelect" aria-label="Zoom">
+              <option value="1">100%</option>
+              <option value="0.9">90%</option>
+              <option value="0.75">75%</option>
+            </select>
+          </div>
         </div>
         <div id="zoomStage" class="zoom-stage">
           <article id="cvSheet" class="cv-sheet template-harvard density-balanced"></article>
@@ -220,6 +224,6 @@
       </div>
     </div>
 
-    <script src="./app.js?v=6"></script>
+    <script src="./app.js?v=7"></script>
   </body>
 </html>

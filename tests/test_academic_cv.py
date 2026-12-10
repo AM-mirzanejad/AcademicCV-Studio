@@ -17,6 +17,8 @@ class TestAcademicCvStudio(unittest.TestCase):
         js = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
         self.assertNotIn(".innerHTML", js)
         self.assertIn("UI_I18N", js)
+        self.assertIn("PLACEHOLDERS_I18N", js)
+        self.assertIn("TEXT_FIELDS", js)
         self.assertIn("applyUiLanguage", js)
         self.assertIn("buildLatexSource", js)
         self.assertIn("importFromGithub", js)

@@ -1,0 +1,26 @@
+name: CI & RepoPulse Audit
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Unit Tests
+        run: python3 -m unittest discover -s tests -v
+      - name: RepoPulse Health Gate
+        uses: AM-mirzanejad/RepoPulse@main
+        with:
+          mode: audit
+          fail-under: "85"

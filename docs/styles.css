@@ -1,0 +1,143 @@
+:root {
+  --bg: #071121;
+  --panel: #0d1d38;
+  --border: #1e3a8a;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #0ea5e9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Inter", "Vazirmatn", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(8, 20, 40, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo-dot { font-size: 1.6rem; }
+.brand h1 { font-size: 1.05rem; font-weight: 800; }
+.brand p { font-size: 0.76rem; color: var(--muted); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+select, input, textarea {
+  background: #061021;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.84rem;
+  font-family: inherit;
+  width: 100%;
+}
+select { width: auto; }
+.btn {
+  background: #0f294a;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: #04101e; border-color: #38bdf8; }
+.workspace {
+  display: grid;
+  grid-template-columns: 430px 1fr;
+  gap: 20px;
+  padding: 20px;
+  align-items: start;
+}
+.editor { display: flex; flex-direction: column; gap: 14px; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.panel.highlight { border-color: #38bdf8; }
+.panel h3 { font-size: 0.85rem; color: #38bdf8; }
+.row { display: flex; gap: 8px; }
+.row .btn { width: auto; white-space: nowrap; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hint { font-size: 0.76rem; color: var(--muted); }
+
+/* A4 Live CV Sheet */
+.preview-wrap { display: flex; justify-content: center; overflow-x: auto; }
+.cv-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 16mm 18mm;
+  border-radius: 6px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  line-height: 1.55;
+}
+.cv-sheet[dir="rtl"] { font-family: "Vazirmatn", sans-serif; }
+.cv-header { border-bottom: 2px solid #0f294a; padding-bottom: 10px; margin-bottom: 14px; }
+.cv-header h2 { font-size: 1.65rem; font-weight: 800; color: #0f294a; }
+.cv-headline { font-size: 0.96rem; font-weight: 600; color: #334155; margin-top: 2px; }
+.cv-contact { font-size: 0.8rem; color: #475569; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 10px; }
+.cv-section { margin-top: 14px; }
+.cv-section h3 {
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0f294a;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 3px;
+  margin-bottom: 8px;
+}
+.cv-item { margin-bottom: 8px; }
+.cv-item-head { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 0.88rem; }
+.cv-item-sub { font-size: 0.82rem; color: #334155; }
+.cv-item-desc { font-size: 0.81rem; color: #475569; margin-top: 2px; }
+.cv-skills { display: flex; flex-wrap: wrap; gap: 6px; }
+.cv-skill { background: #e2e8f0; color: #0f172a; padding: 3px 9px; border-radius: 4px; font-size: 0.78rem; font-weight: 600; }
+
+/* Template Variants */
+.template-academic { font-family: Georgia, "Times New Roman", "Vazirmatn", serif; }
+.template-modern .cv-header {
+  background: #0f294a;
+  color: #ffffff;
+  padding: 14px 16px;
+  border-radius: 6px;
+  border-bottom: none;
+}
+.template-modern .cv-header h2,
+.template-modern .cv-headline,
+.template-modern .cv-contact { color: #f8fafc; }
+.template-modern .cv-section h3 { color: #0369a1; border-bottom-color: #0ea5e9; }
+.template-ats .cv-header { border-bottom: 1px solid #000; }
+.template-ats .cv-header h2, .template-ats .cv-section h3 { color: #000; }
+.template-ats .cv-skill { background: none; border: 1px solid #94a3b8; }
+
+@media (max-width: 1080px) {
+  .workspace { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .workspace { display: block; padding: 0; }
+  .cv-sheet { box-shadow: none; width: 100%; min-height: auto; padding: 4mm 6mm; border-radius: 0; }
+}

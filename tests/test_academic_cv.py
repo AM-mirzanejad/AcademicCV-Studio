@@ -23,9 +23,13 @@ class TestAcademicCvStudio(unittest.TestCase):
     def test_html_includes_bilingual_and_templates(self) -> None:
         html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         self.assertIn("Academic Classic", html)
-        self.assertIn("Modern AI / Engineering", html)
+        self.assertIn("Modern AI (Two-Column Sidebar)", html)
+        self.assertIn("Executive Clean", html)
         self.assertIn("Minimal ATS-Friendly", html)
         self.assertIn("فارسی (RTL)", html)
+        self.assertIn("btnImportDoi", html)
+        self.assertIn("btnImportBib", html)
+        self.assertIn("btnExportDoc", html)
 
 
 if __name__ == "__main__":

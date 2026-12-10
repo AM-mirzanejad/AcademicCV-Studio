@@ -14,15 +14,18 @@
 ## ✨ Features
 
 - 🌐 **Bilingual Ready (`EN LTR` & `FA RTL`)**: Switch seamlessly between English Academic CVs (for PhD/MSc applications) and Persian RTL resumes (powered by `Vazirmatn`).
-- 🎨 **3 Clean Templates**:
+- 🎨 **4 Pro Templates + Custom Accent & Density**:
   - **Academic Classic** (LaTeX-style Serif)
-  - **Modern AI / Engineering** (Royal Navy & Sapphire)
+  - **Modern AI (Two-Column Sidebar)** (Dark Sidebar for Contact, Skills, Languages)
+  - **Executive Clean**
   - **Minimal ATS-Friendly** (Parser-safe single-column)
-- ⚡ **1-Click GitHub Import**: Enter any GitHub username (e.g. `AM-mirzanejad`) to automatically populate your top repositories, languages, bio, and location.
-- 📄 **3 Instant Exports (Zero Server)**:
-  - **Export PDF** (`@media print` A4 formatting)
-  - **Export `.tex` (LaTeX)** (ready for Overleaf / XeLaTeX with `xepersian` support for Persian)
-  - **Save / Load `.json`** backups
+- 🗂️ **Structured Card Editor**: Add, remove, and reorder (`▲/▼`) items across Education, Research & Experience, Publications, Projects, Honors & Certifications, and Languages, with optional **Profile Photo** & `localStorage` auto-save.
+- ⚡ **Smart Importers**:
+  - **GitHub Auto-Import** (top repositories, languages, bio, location)
+  - **DOI Importer** (live Crossref metadata lookup)
+  - **BibTeX (`.bib`) Parser** (paste Google Scholar / Overleaf BibTeX directly)
+- 📊 **Live ATS & Academic Readiness Score**: Real-time `0–100` meter checking completeness, links, and quantified metrics.
+- 📄 **4 Instant Exports (Zero Server)**: **PDF** (`@media print` A4), **LaTeX `.tex`** (with `xepersian` for RTL), **Word `.doc`**, and **`.json`** backups.
 
 ---
 

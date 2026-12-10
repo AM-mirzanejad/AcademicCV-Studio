@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AcademicCV Studio — Bilingual Academic CV &amp; LaTeX Resume Builder</title>
+    <title>AcademicCV Studio — Pro Bilingual Academic CV &amp; LaTeX Resume Builder</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,8 +14,8 @@
       <div class="brand">
         <span class="logo-dot">🎓</span>
         <div>
-          <h1>AcademicCV Studio</h1>
-          <p>Bilingual (EN / FA) Academic CV &amp; LaTeX Exporter</p>
+          <h1>AcademicCV Studio <span class="badge-pro">PRO</span></h1>
+          <p>Bilingual (EN / FA) Academic CV • GitHub &amp; DOI Import • PDF / LaTeX / Word</p>
         </div>
       </div>
 
@@ -26,11 +26,19 @@
         </select>
         <select id="templateSelect" aria-label="Template">
           <option value="academic">Academic Classic (LaTeX Serif)</option>
-          <option value="modern">Modern AI / Engineering</option>
+          <option value="sidebar">Modern AI (Two-Column Sidebar)</option>
+          <option value="executive">Executive Clean</option>
           <option value="ats">Minimal ATS-Friendly</option>
         </select>
-        <button class="btn" id="btnSample" type="button">Load Sample</button>
-        <button class="btn" id="btnExportTex" type="button">Export .tex (LaTeX)</button>
+        <select id="densitySelect" aria-label="Page Density">
+          <option value="balanced">Balanced Spacing</option>
+          <option value="compact">Compact (1-Page Fit)</option>
+          <option value="spacious">Spacious</option>
+        </select>
+        <input id="accentPicker" type="color" value="#0f294a" title="Accent Color" aria-label="Accent Color" class="color-pick" />
+        <button class="btn" id="btnSample" type="button">Reset Sample</button>
+        <button class="btn" id="btnExportTex" type="button">Export .tex</button>
+        <button class="btn" id="btnExportDoc" type="button">Export Word</button>
         <button class="btn" id="btnExportJson" type="button">Save JSON</button>
         <label class="btn" style="cursor:pointer;">
           Load JSON
@@ -41,61 +49,98 @@
     </header>
 
     <main class="workspace">
-      <!-- Left Editor Panel -->
       <aside class="editor no-print">
-        <section class="panel highlight">
-          <h3>⚡ Import Projects from GitHub</h3>
-          <div class="row">
-            <input id="ghUser" type="text" value="AM-mirzanejad" placeholder="GitHub username (e.g. AM-mirzanejad)" />
-            <button class="btn primary" id="btnImportGh" type="button">Import</button>
+        <!-- Live ATS & Academic Readiness Score -->
+        <section class="panel score-panel">
+          <div class="row-between">
+            <h3>📊 CV Readiness &amp; ATS Score</h3>
+            <strong id="atsScoreBadge" class="score-pill">92/100</strong>
           </div>
-          <p class="hint" id="ghStatus"></p>
+          <div class="meter-track"><div id="atsMeterFill" class="meter-fill"></div></div>
+          <ul id="atsTips" class="tips-list"></ul>
         </section>
 
+        <!-- GitHub & DOI Importers -->
+        <section class="panel highlight">
+          <h3>⚡ Smart Importers (GitHub &amp; DOI / BibTeX)</h3>
+          <div class="row">
+            <input id="ghUser" type="text" value="AM-mirzanejad" placeholder="GitHub username" />
+            <button class="btn primary" id="btnImportGh" type="button">GitHub</button>
+          </div>
+          <div class="row">
+            <input id="doiInput" type="text" placeholder="DOI (e.g. 10.1109/5.771073) to add publication" />
+            <button class="btn" id="btnImportDoi" type="button">Add DOI</button>
+          </div>
+          <div class="row">
+            <textarea id="bibInput" rows="2" placeholder="Paste BibTeX entry (@article{...}) to import publication..."></textarea>
+            <button class="btn" id="btnImportBib" type="button">Parse .bib</button>
+          </div>
+          <p class="hint" id="importStatus"></p>
+        </section>
+
+        <!-- Personal Info + Photo -->
         <section class="panel">
-          <h3>👤 Personal &amp; Contact Info</h3>
+          <h3>👤 Personal, Contact &amp; Photo</h3>
+          <div class="row-between">
+            <label class="btn" style="cursor:pointer;">
+              📷 Upload Photo
+              <input id="photoInput" type="file" accept="image/*" hidden />
+            </label>
+            <label class="toggle-lbl"><input id="showPhoto" type="checkbox" /> Show Photo on CV</label>
+          </div>
           <input id="fName" type="text" placeholder="Full Name" />
-          <input id="fHeadline" type="text" placeholder="Headline (e.g. AI Engineer • M.Sc. Candidate, University of Tehran)" />
+          <input id="fHeadline" type="text" placeholder="Headline / Title" />
           <div class="grid2">
             <input id="fEmail" type="email" placeholder="Email" />
-            <input id="fLocation" type="text" placeholder="Location (e.g. Tehran, Iran)" />
+            <input id="fPhone" type="text" placeholder="Phone (optional)" />
+          </div>
+          <div class="grid2">
+            <input id="fLocation" type="text" placeholder="Location" />
+            <input id="fWebsite" type="text" placeholder="Website / Scholar URL" />
           </div>
           <div class="grid2">
             <input id="fGithub" type="text" placeholder="GitHub URL" />
-            <input id="fLinkedin" type="text" placeholder="LinkedIn / Scholar URL" />
+            <input id="fLinkedin" type="text" placeholder="LinkedIn URL" />
           </div>
           <textarea id="fSummary" rows="3" placeholder="Research Interests / Professional Summary..."></textarea>
         </section>
 
-        <section class="panel">
-          <h3>🎓 Education (one per line: Degree | Institution | Years | GPA/Notes)</h3>
-          <textarea id="fEducation" rows="3"></textarea>
+        <!-- Dynamic Structured Card Sections -->
+        <section class="panel" id="secEducation">
+          <div class="row-between"><h3>🎓 Education</h3><button class="btn sm" data-add="education" type="button">+ Add</button></div>
+          <div class="card-list" id="listEducation"></div>
+        </section>
+
+        <section class="panel" id="secExperience">
+          <div class="row-between"><h3>🔬 Research &amp; Experience</h3><button class="btn sm" data-add="experience" type="button">+ Add</button></div>
+          <div class="card-list" id="listExperience"></div>
+        </section>
+
+        <section class="panel" id="secPublications">
+          <div class="row-between"><h3>📄 Publications</h3><button class="btn sm" data-add="publications" type="button">+ Add</button></div>
+          <div class="card-list" id="listPublications"></div>
+        </section>
+
+        <section class="panel" id="secProjects">
+          <div class="row-between"><h3>🚀 Selected Projects</h3><button class="btn sm" data-add="projects" type="button">+ Add</button></div>
+          <div class="card-list" id="listProjects"></div>
+        </section>
+
+        <section class="panel" id="secAwards">
+          <div class="row-between"><h3>🏆 Honors &amp; Certifications</h3><button class="btn sm" data-add="awards" type="button">+ Add</button></div>
+          <div class="card-list" id="listAwards"></div>
         </section>
 
         <section class="panel">
-          <h3>🔬 Research &amp; Experience (one per line: Role | Org | Years | Impact)</h3>
-          <textarea id="fExperience" rows="4"></textarea>
-        </section>
-
-        <section class="panel">
-          <h3>📄 Publications (one per line: Title | Venue/Year | Authors | URL)</h3>
-          <textarea id="fPublications" rows="3"></textarea>
-        </section>
-
-        <section class="panel">
-          <h3>🚀 Selected Projects (one per line: Name | Stack | Description | URL)</h3>
-          <textarea id="fProjects" rows="4"></textarea>
-        </section>
-
-        <section class="panel">
-          <h3>🛠️ Technical Skills &amp; Languages (comma-separated)</h3>
-          <textarea id="fSkills" rows="2"></textarea>
+          <h3>🗣️ Languages &amp; Skills</h3>
+          <input id="fLanguages" type="text" placeholder="Languages (e.g. Persian (Native), English (Fluent / IELTS 7.5))" />
+          <textarea id="fSkills" rows="2" placeholder="Technical Skills (comma-separated)"></textarea>
         </section>
       </aside>
 
-      <!-- Right Live A4 Preview -->
+      <!-- Live A4 Preview -->
       <section class="preview-wrap">
-        <article id="cvSheet" class="cv-sheet template-academic"></article>
+        <article id="cvSheet" class="cv-sheet template-academic density-balanced"></article>
       </section>
     </main>
 

@@ -335,8 +335,8 @@ function renderTemplateGallery() {
     card.type = 'button';
     card.dataset.tpl = tpl.id;
     const thumb = node('div', `tpl-thumb tpl-thumb-${tpl.layout}`);
-    const title = node('div', 'tpl-name', lang === 'fa' ? tpl.nameFa : tpl.nameEn);
-    const desc = node('div', 'tpl-desc', lang === 'fa' ? tpl.descFa : tpl.descEn);
+    const title = node('b', '', lang === 'fa' ? tpl.nameFa : tpl.nameEn);
+    const desc = node('span', '', lang === 'fa' ? tpl.descFa : tpl.descEn);
     card.append(thumb, title, desc);
     card.addEventListener('click', () => {
       pushHistory();
@@ -408,7 +408,7 @@ function renderEditorList(section) {
 
   items.forEach((item, idx) => {
     const card = node('div', 'item-card');
-    const row1 = node('div', 'grid-2');
+    const row1 = node('div', 'grid2');
 
     const inTitle = document.createElement('input');
     inTitle.value = item.title || '';
@@ -421,7 +421,7 @@ function renderEditorList(section) {
     inSub.addEventListener('input', (e) => { item.sub = e.target.value; renderAll(); });
     row1.append(inTitle, inSub);
 
-    const row2 = node('div', 'grid-2');
+    const row2 = node('div', 'grid2');
     const inDate = document.createElement('input');
     inDate.value = item.date || '';
     inDate.placeholder = 'Date / Year';

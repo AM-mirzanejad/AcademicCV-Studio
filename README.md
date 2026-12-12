@@ -8,6 +8,8 @@
     <img src="https://img.shields.io/badge/Templates-20_Designs-38BDF8?style=for-the-badge" alt="20 Templates" />
     <img src="https://img.shields.io/badge/Export-PDF_%7C_LaTeX_%7C_Word_%7C_JSON-F59E0B?style=for-the-badge" alt="Exports" />
     <img src="https://img.shields.io/badge/License-MIT-0F294A?style=for-the-badge" alt="MIT" />
+    <img src="https://komarev.com/ghpvc/?username=AM-mirzanejad-AcademicCV-Studio&label=Repo+Views&color=0F294A&style=for-the-badge" alt="Repo Views" />
+    <a href="https://github.com/AM-mirzanejad/AcademicCV-Studio/graphs/traffic"><img src="https://img.shields.io/badge/Traffic-Insights-10B981?style=for-the-badge&logo=github" alt="Traffic Insights" /></a>
   </p>
   <p>
     <a href="#-english-documentation">🇺🇸 English Documentation</a> •
